@@ -1,0 +1,10 @@
+FROM golang:1.27
+
+WORKDIR /src
+COPY go.mod main.go ./
+RUN go build -o /usr/local/bin/status-plataforma .
+
+USER nobody
+
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/status-plataforma"]

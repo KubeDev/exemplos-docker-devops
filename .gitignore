@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+
+# Variáveis de ambiente: nenhuma pasta usa .env, a não ser a 04, onde ele é material da demo
+.env
+.env.*
+!04-env-no-contexto/.env
+
+# IDE e sistema
+.idea/
+.vscode/
+.DS_Store
+.claude/settings.local.json

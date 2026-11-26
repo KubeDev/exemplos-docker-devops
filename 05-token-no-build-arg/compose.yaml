@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        TOKEN_INDICE: tok-ficticio-3f9a1c7e
+    ports:
+      - "8501:8501"
+    environment:
+      ANTHROPIC_API_KEY: sk-ant-ficticia-nao-e-uma-chave-real
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
