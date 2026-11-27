@@ -18,7 +18,7 @@ aula.
 
 | Pasta | Demo |
 |---|---|
-| `01-agente-sem-dockerfile` | o agente de codificação escreve o primeiro Dockerfile e liga ao serviço `app` |
+| `01-agente-sem-dockerfile` | o primeiro Dockerfile (em `src/Dockerfile`), ligado ao serviço `app` e executado com Compose ou `docker build` + `docker run` |
 | `02-entrypoint-sem-exec` | o container demora para parar; descobrir quem é o PID 1 |
 | `03-cache-ordem-ruim` | a ordem das instruções faz toda alteração reinstalar as dependências |
 | `04-env-no-contexto` | o `.env` vai para dentro da imagem pelo contexto de build |
