@@ -1,8 +1,11 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.corrigido
     ports:
       - "8000:8000"
+      # - "8501:8501"
     environment:
       ANTHROPIC_API_KEY: sk-ant-ficticia-nao-e-uma-chave-real
       STREAMLIT_SERVER_HEADLESS: "true"

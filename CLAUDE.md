@@ -22,7 +22,7 @@ aula.
 | `02-entrypoint-e-cmd` | a mesma imagem em três passos (só CMD, só ENTRYPOINT, os dois), alternando blocos comentados no Dockerfile |
 | `03-estrategias-cache` | a mesma alteração de código reinstala as dependências no `Dockerfile.sem-cache` e sai do cache no `Dockerfile` |
 | `06-multistage-go` | estágio único × multi-stage (final em Alpine) num serviço Go |
-| `08-dockerfile-para-lint` | Hadolint sobre um Dockerfile com problemas, e o que ele não pega |
+| `07-dockerfile-para-lint` | Hadolint sobre um Dockerfile com problemas e sobre a versão corrigida, `.hadolint.yaml` pronto, e a porta errada que o lint não pega |
 | `09-publicar-imagem` | publicar a imagem com nome completo, tag e digest |
 
 **O estado de partida de cada pasta é intencional.** Não "melhore" uma pasta fora da demo dela:
