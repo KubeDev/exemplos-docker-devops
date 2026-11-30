@@ -21,9 +21,9 @@ aula.
 | `01-agente-sem-dockerfile` | o primeiro Dockerfile (em `src/Dockerfile`) e o `.dockerignore`, ligado ao serviço `app` e executado com Compose ou `docker build` + `docker run` |
 | `02-entrypoint-e-cmd` | a mesma imagem em três passos (só CMD, só ENTRYPOINT, os dois), alternando blocos comentados no Dockerfile |
 | `03-estrategias-cache` | a mesma alteração de código reinstala as dependências no `Dockerfile.sem-cache` e sai do cache no `Dockerfile` |
-| `06-multistage-go` | estágio único × multi-stage (final em Alpine) num serviço Go |
-| `07-dockerfile-para-lint` | Hadolint sobre um Dockerfile com problemas e sobre a versão corrigida, e a porta errada que o lint não pega |
-| `09-publicar-imagem` | publicar a imagem com nome completo, tag e digest |
+| `04-multistage-go` | estágio único × multi-stage (final em Alpine) num serviço Go |
+| `05-dockerfile-para-lint` | Hadolint sobre um Dockerfile com problemas e sobre a versão corrigida, e a porta errada que o lint não pega |
+| `06-publicar-imagem` | publicar a imagem no Docker Hub com nome completo e tag, pela CLI e pelo Compose |
 
 **O estado de partida de cada pasta é intencional.** Não "melhore" uma pasta fora da demo dela:
 o problema que ela carrega é o conteúdo da aula.
@@ -36,7 +36,7 @@ o problema que ela carrega é o conteúdo da aula.
 - **Cada pasta é autocontida.** Nada é compartilhado entre pastas; código repetido é duplicado,
   não extraído.
 - **Um serviço por `compose.yaml`.** Banco, Ollama, MCP server e comunicação entre serviços ficam
-  para os capítulos seguintes. A `03` e a `06` têm dois serviços independentes só para
+  para os capítulos seguintes. A `03` e a `04` têm dois serviços independentes só para
   comparar os builds e as imagens lado a lado.
 - **Sem `.env` e sem `.env.example`.** As variáveis ficam no `environment` do `compose.yaml`, com
   valores fictícios, sem exceção. Nenhuma aplicação lê `.env` de dentro do container.

@@ -9,6 +9,6 @@ Pasta `03`, demo da aula **Cache de Build: Invalidação em Cascata e Ordem das 
 - O `Dockerfile.sem-cache` é idêntico em ordem ao da pasta `02`.
 - O `--no-install-project` do primeiro `uv sync` do `Dockerfile` é obrigatório: o projeto usa
   hatchling e precisa do `src/` e do `README.md`, que só chegam no `COPY . .`.
-- Sem `.dockerignore` (é o assunto da pasta `04`), sem cache mount e sem multi-stage.
+- Sem `.dockerignore`, sem cache mount e sem multi-stage.
 - As dependências pesadas (Streamlit, pyarrow, pandas) são o que deixa a reinstalação visível na tela.
 - Os dois serviços do `compose.yaml` são independentes; na demo, construa um por vez.

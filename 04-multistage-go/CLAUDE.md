@@ -2,7 +2,7 @@
 
 Leia o `README.md` e o `CLAUDE.md` da raiz antes de alterar a pasta.
 
-Pasta `06`, demo da aula **Multi-stage Build**. Os dois Dockerfiles ficam prontos e são
+Pasta `04`, demo da aula **Multi-stage Build**. Os dois Dockerfiles ficam prontos e são
 navegados em aula, sem nada digitado.
 
 - O `main.go` é o menor serviço HTTP possível, só com a biblioteca padrão. Sem dependências no `go.mod`.

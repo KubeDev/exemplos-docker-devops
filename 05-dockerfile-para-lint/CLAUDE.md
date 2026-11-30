@@ -2,7 +2,7 @@
 
 Leia o `README.md` e o `CLAUDE.md` da raiz antes de alterar a pasta.
 
-Pasta `07`, demo da aula **Lint de Dockerfile: Hadolint e Build Checks**.
+Pasta `05`, demo da aula **Lint de Dockerfile: Hadolint e Build Checks**.
 
 - O `Dockerfile` é o estado de partida com os problemas plantados. Não corrija.
 - O `Dockerfile.corrigido` é a revisão pronta: lint limpo, `USER 1000`. Toda mudança dele liga
