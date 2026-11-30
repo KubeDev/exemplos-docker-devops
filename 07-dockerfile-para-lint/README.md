@@ -10,7 +10,6 @@ A pasta traz os dois lados da revisão:
 |---|---|
 | `Dockerfile` | Constrói a imagem, mas não segue as boas práticas do capítulo |
 | `Dockerfile.corrigido` | A mesma imagem revisada: lint limpo e usuário não-root |
-| `.hadolint.yaml` | Configuração do lint: a DL3057 (`HEALTHCHECK`) ignorada, com o motivo |
 | `compose.yaml` | Sobe o `Dockerfile.corrigido`, com a porta errada de propósito |
 
 ## Demo
@@ -18,7 +17,6 @@ A pasta traz os dois lados da revisão:
 ```bash
 hadolint Dockerfile                    # os apontamentos do Dockerfile original
 hadolint Dockerfile.corrigido          # limpo
-hadolint --warning DL3057 Dockerfile.corrigido   # continua limpo: o .hadolint.yaml ignora a regra
 docker build --check .                 # build checks do BuildKit, sem construir
 docker compose up --build              # sobe, mas a página não abre na 8000
 ```

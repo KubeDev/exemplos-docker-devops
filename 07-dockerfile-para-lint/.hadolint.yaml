@@ -1,4 +1,0 @@
-ignored:
-  # DL3057 (HEALTHCHECK ausente): a imagem roda em Kubernetes, que ignora o
-  # HEALTHCHECK da imagem; a saúde é declarada como probe no manifesto.
-  - DL3057

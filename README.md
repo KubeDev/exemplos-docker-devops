@@ -15,7 +15,7 @@ O que parece faltar numa pasta costuma ser exatamente o assunto da demo.
 | 02 | [`02-entrypoint-e-cmd`](02-entrypoint-e-cmd) | Trocar o parâmetro de inicialização do agente sem trocar o executável | ENTRYPOINT e CMD: comando padrão, executável fixo e a combinação dos dois |
 | 03 | [`03-estrategias-cache`](03-estrategias-cache) | A mesma alteração reinstala as dependências num Dockerfile e sai do cache no outro | Cache de build: invalidação em cascata e ordem das instruções |
 | 06 | [`06-multistage-go`](06-multistage-go) | Imagem de um serviço Go com o compilador dentro | Multi-stage build: só o binário vai para a imagem final |
-| 07 | [`07-dockerfile-para-lint`](07-dockerfile-para-lint) | Um Dockerfile que funciona, mas tem problemas, ao lado da versão corrigida | Lint de Dockerfile com Hadolint, configuração do lint e o que o lint não pega |
+| 07 | [`07-dockerfile-para-lint`](07-dockerfile-para-lint) | Um Dockerfile que funciona, mas tem problemas, ao lado da versão corrigida | Lint de Dockerfile com Hadolint e o que o lint não pega |
 | 09 | [`09-publicar-imagem`](09-publicar-imagem) | Publicar a imagem do agente num registry | Nome completo da imagem, tag e digest |
 
 As pastas `01`, `02`, `03`, `07` e `09` usam o mesmo agente: uma central da
