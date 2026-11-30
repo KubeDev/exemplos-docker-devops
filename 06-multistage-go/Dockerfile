@@ -4,11 +4,11 @@ WORKDIR /src
 COPY go.mod main.go ./
 RUN CGO_ENABLED=0 go build -o /status-plataforma .
 
-FROM gcr.io/distroless/static-debian13:nonroot
+FROM alpine:3.24
 
-COPY --from=build /status-plataforma /status-plataforma
+COPY --from=build /status-plataforma /usr/local/bin/status-plataforma
 
-USER nonroot:nonroot
+USER nobody
 
 EXPOSE 8080
-ENTRYPOINT ["/status-plataforma"]
+ENTRYPOINT ["/usr/local/bin/status-plataforma"]

@@ -14,12 +14,11 @@ O que parece faltar numa pasta costuma ser exatamente o assunto da demo.
 | 01 | [`01-agente-sem-dockerfile`](01-agente-sem-dockerfile) | Empacotar um agente que ainda não tem imagem | Dockerfile: instruções, contexto, `.dockerignore`, `docker build`, `build` no Compose e `USER` não-root |
 | 02 | [`02-entrypoint-e-cmd`](02-entrypoint-e-cmd) | Trocar o parâmetro de inicialização do agente sem trocar o executável | ENTRYPOINT e CMD: comando padrão, executável fixo e a combinação dos dois |
 | 03 | [`03-estrategias-cache`](03-estrategias-cache) | A mesma alteração reinstala as dependências num Dockerfile e sai do cache no outro | Cache de build: invalidação em cascata e ordem das instruções |
-| 06 | [`06-multistage-go`](06-multistage-go) | Imagem de um serviço Go com o compilador dentro | Multi-stage build e imagem distroless |
-| 07 | [`07-multistage-agente`](07-multistage-agente) | O mesmo multi-stage aplicado ao agente Python | Por que em linguagem interpretada o ganho é menor |
+| 06 | [`06-multistage-go`](06-multistage-go) | Imagem de um serviço Go com o compilador dentro | Multi-stage build: só o binário vai para a imagem final |
 | 08 | [`08-dockerfile-para-lint`](08-dockerfile-para-lint) | Um Dockerfile que funciona, mas tem problemas | Lint de Dockerfile com Hadolint e o que o lint não pega |
 | 09 | [`09-publicar-imagem`](09-publicar-imagem) | Publicar a imagem do agente num registry | Nome completo da imagem, tag e digest |
 
-As pastas `01`, `02`, `03`, `07`, `08` e `09` usam o mesmo agente: uma central da
+As pastas `01`, `02`, `03`, `08` e `09` usam o mesmo agente: uma central da
 plataforma cloud em Streamlit, com triagem e especialistas de FinOps e Capacidade sobre dados
 simulados. A `06` é um serviço em Go.
 
@@ -35,7 +34,7 @@ cd 03-estrategias-cache
 docker compose up --build
 ```
 
-Cada `compose.yaml` tem um único serviço (a `03`, a `06` e a `07` têm dois, independentes, para
+Cada `compose.yaml` tem um único serviço (a `03` e a `06` têm dois, independentes, para
 comparar as imagens) e traz as variáveis direto no `environment`. A `ANTHROPIC_API_KEY` vem com um valor
 **fictício**: a interface sobe, mas o agente só responde com uma chave real. Para conversar, troque
 o valor só na sua cópia local e nunca faça commit dela.
