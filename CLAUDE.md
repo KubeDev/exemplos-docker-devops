@@ -19,7 +19,7 @@ aula.
 | Pasta | Demo |
 |---|---|
 | `01-agente-sem-dockerfile` | o primeiro Dockerfile (em `src/Dockerfile`), ligado ao serviço `app` e executado com Compose ou `docker build` + `docker run` |
-| `02-entrypoint-sem-exec` | o container demora para parar; descobrir quem é o PID 1 |
+| `02-entrypoint-e-cmd` | a mesma imagem em três passos (só CMD, só ENTRYPOINT, os dois), alternando blocos comentados no Dockerfile |
 | `03-cache-ordem-ruim` | a ordem das instruções faz toda alteração reinstalar as dependências |
 | `04-env-no-contexto` | o `.env` vai para dentro da imagem pelo contexto de build |
 | `05-token-no-build-arg` | um token de build fica gravado no histórico da imagem |

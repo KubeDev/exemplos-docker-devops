@@ -12,7 +12,7 @@ O que parece faltar numa pasta costuma ser exatamente o assunto da demo.
 | # | Pasta | O que resolve | O que ensina |
 |---|---|---|---|
 | 01 | [`01-agente-sem-dockerfile`](01-agente-sem-dockerfile) | Empacotar um agente que ainda não tem imagem | Dockerfile: instruções, contexto, `docker build`, `build` no Compose e `USER` não-root |
-| 02 | [`02-entrypoint-sem-exec`](02-entrypoint-sem-exec) | Um painel web que demora para parar | ENTRYPOINT e CMD: quem é o PID 1 e quem recebe o SIGTERM |
+| 02 | [`02-entrypoint-e-cmd`](02-entrypoint-e-cmd) | Trocar o parâmetro de inicialização do agente sem trocar o executável | ENTRYPOINT e CMD: comando padrão, executável fixo e a combinação dos dois |
 | 03 | [`03-cache-ordem-ruim`](03-cache-ordem-ruim) | Todo build reinstala as dependências do agente | Cache de build: invalidação em cascata e ordem das instruções |
 | 04 | [`04-env-no-contexto`](04-env-no-contexto) | O `.env` do projeto foi parar dentro da imagem | Contexto de build e `.dockerignore` |
 | 05 | [`05-token-no-build-arg`](05-token-no-build-arg) | O token usado no build aparece no histórico da imagem | `ARG` não guarda segredo; build secret |
@@ -21,9 +21,9 @@ O que parece faltar numa pasta costuma ser exatamente o assunto da demo.
 | 08 | [`08-dockerfile-para-lint`](08-dockerfile-para-lint) | Um Dockerfile que funciona, mas tem problemas | Lint de Dockerfile com Hadolint e o que o lint não pega |
 | 09 | [`09-publicar-imagem`](09-publicar-imagem) | Publicar a imagem do agente num registry | Nome completo da imagem, tag e digest |
 
-As pastas `01`, `03`, `04`, `05`, `07`, `08` e `09` usam o mesmo agente: uma central da
+As pastas `01`, `02`, `03`, `04`, `05`, `07`, `08` e `09` usam o mesmo agente: uma central da
 plataforma cloud em Streamlit, com triagem e especialistas de FinOps e Capacidade sobre dados
-simulados. A `02` é um painel web em Flask e a `06` é um serviço em Go.
+simulados. A `06` é um serviço em Go.
 
 ## Pré-requisitos
 
