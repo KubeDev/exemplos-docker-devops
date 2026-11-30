@@ -1,5 +1,5 @@
 [project]
-name = "token-no-build-arg"
+name = "estrategias-cache"
 version = "0.1.0"
 description = "Exemplo didatico: central da plataforma cloud em que a triagem e os especialistas FinOps e Capacidade transferem a conversa entre si por handoff"
 readme = "README.md"
