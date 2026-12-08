@@ -26,6 +26,8 @@ aula.
 | `06-publicar-imagem` | publicar a imagem no Docker Hub com nome completo e tag, pela CLI e pelo Compose |
 | `07-variaveis-de-ambiente` | `ENV MODELO` como padrão da imagem, sobrescrito pelo `agente.env` na criação do container, pela CLI (`--env-file`) e pelo Compose (`env_file`), e o `environment` com `${MODELO:-...}` vindo do shell |
 | `08-volume-e-bind-mount` | a conversa do agente em SQLite (`dados/conversas.db`) na camada de escrita, num volume gerenciado e num bind mount de `./dados`, alternando blocos comentados no `compose.yaml` |
+| `09-drivers-de-rede` | o agente e um Postgres numa rede bridge declarada (`compose.bridge.yaml`) e com `network_mode: host` (`compose.host.yaml`), trocando entre `postgres` e `localhost` no endereço do banco com `DB_HOST` |
+| `10-assistente-kubernetes` | um assistente somente leitura de Kubernetes que consulta o cluster por um MCP server e grava a conversa num Postgres, sem `compose.yaml`: o compose é o assunto da demo |
 
 **O estado de partida de cada pasta é intencional.** Não "melhore" uma pasta fora da demo dela:
 o problema que ela carrega é o conteúdo da aula.
@@ -37,9 +39,9 @@ o problema que ela carrega é o conteúdo da aula.
   `pyproject.toml`.
 - **Cada pasta é autocontida.** Nada é compartilhado entre pastas; código repetido é duplicado,
   não extraído.
-- **Um serviço por `compose.yaml`.** Banco, Ollama, MCP server e comunicação entre serviços ficam
-  para os capítulos seguintes. A `03` e a `04` têm dois serviços independentes só para
-  comparar os builds e as imagens lado a lado.
+- **Um serviço por `compose.yaml`.** A `03` e a `04` têm dois serviços independentes só para
+  comparar os builds e as imagens lado a lado. A `09` é a primeira com dois serviços que se
+  falam (agente e Postgres), porque a demo de rede depende disso. A `10` não tem compose.
 - **Sem `.env` e sem `.env.example`.** As variáveis ficam no `environment` do `compose.yaml`, com
   valores fictícios. Única exceção: a `07`, cuja demo é o arquivo de ambiente, usa um
   `agente.env` commitado, também só com valores fictícios. Nenhuma aplicação lê `.env` de dentro
