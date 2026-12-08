@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: variaveis-de-ambiente
+    ports:
+      - "8501:8501"
+    env_file: agente.env
+    environment:
+      #MODELO: ${MODELO}
+      STREAMLIT_SERVER_HEADLESS: ${STREAMLIT_SERVER_HEADLESS:-true}
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: ${STREAMLIT_BROWSER_GATHER_USAGE_STATS:-false}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}

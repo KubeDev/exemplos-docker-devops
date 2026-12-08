@@ -24,6 +24,8 @@ aula.
 | `04-multistage-go` | estágio único × multi-stage (final em Alpine) num serviço Go |
 | `05-dockerfile-para-lint` | Hadolint sobre um Dockerfile com problemas e sobre a versão corrigida, e a porta errada que o lint não pega |
 | `06-publicar-imagem` | publicar a imagem no Docker Hub com nome completo e tag, pela CLI e pelo Compose |
+| `07-variaveis-de-ambiente` | `ENV MODELO` como padrão da imagem, sobrescrito pelo `agente.env` na criação do container, pela CLI (`--env-file`) e pelo Compose (`env_file`), e o `environment` com `${MODELO:-...}` vindo do shell |
+| `08-volume-e-bind-mount` | a conversa do agente em SQLite (`dados/conversas.db`) na camada de escrita, num volume gerenciado e num bind mount de `./dados`, alternando blocos comentados no `compose.yaml` |
 
 **O estado de partida de cada pasta é intencional.** Não "melhore" uma pasta fora da demo dela:
 o problema que ela carrega é o conteúdo da aula.
@@ -39,7 +41,9 @@ o problema que ela carrega é o conteúdo da aula.
   para os capítulos seguintes. A `03` e a `04` têm dois serviços independentes só para
   comparar os builds e as imagens lado a lado.
 - **Sem `.env` e sem `.env.example`.** As variáveis ficam no `environment` do `compose.yaml`, com
-  valores fictícios, sem exceção. Nenhuma aplicação lê `.env` de dentro do container.
+  valores fictícios. Única exceção: a `07`, cuja demo é o arquivo de ambiente, usa um
+  `agente.env` commitado, também só com valores fictícios. Nenhuma aplicação lê `.env` de dentro
+  do container.
 - O agente Python usa `uv` (`pyproject.toml` + `uv.lock` + `.python-version`, todos commitados).
 
 ## Credenciais

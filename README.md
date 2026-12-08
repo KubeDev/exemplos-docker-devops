@@ -1,6 +1,6 @@
 # Docker para DevOps · exemplos
 
-Exemplos didáticos de Docker usados nas demos do capítulo **Imagens e Dockerfile** do Módulo 05
+Exemplos didáticos de Docker usados nas demos do Módulo 05
 da Pós IA para Engenharia Cloud. Cada pasta prepara o ponto de partida de **uma** demo: o estado
 em que o projeto está quando o agente de codificação entra em cena.
 
@@ -17,8 +17,10 @@ O que parece faltar numa pasta costuma ser exatamente o assunto da demo.
 | 04 | [`04-multistage-go`](04-multistage-go) | Imagem de um serviço Go com o compilador dentro | Multi-stage build: só o binário vai para a imagem final |
 | 05 | [`05-dockerfile-para-lint`](05-dockerfile-para-lint) | Um Dockerfile que funciona, mas tem problemas, ao lado da versão corrigida | Lint de Dockerfile com Hadolint e o que o lint não pega |
 | 06 | [`06-publicar-imagem`](06-publicar-imagem) | Publicar a imagem do agente no Docker Hub | Nome completo da imagem, tag e publicação pela CLI e pelo Compose |
+| 07 | [`07-variaveis-de-ambiente`](07-variaveis-de-ambiente) | Rodar a mesma imagem com outra configuração, sem rebuild | `ENV` como valor padrão, arquivo de ambiente pela CLI (`--env-file`) e pelo Compose (`env_file`), e variáveis no `environment` com `${VAR}` |
+| 08 | [`08-volume-e-bind-mount`](08-volume-e-bind-mount) | A conversa do agente sobreviver ao `down` | Camada de escrita, volume gerenciado e bind mount: o que cada um guarda depois de `stop`, `down` e `down -v` |
 
-As pastas `01`, `02`, `03`, `05` e `06` usam o mesmo agente: uma central da
+As pastas `01`, `02`, `03`, `05`, `06`, `07` e `08` usam o mesmo agente: uma central da
 plataforma cloud em Streamlit, com triagem e especialistas de FinOps e Capacidade sobre dados
 simulados. A `04` é um serviço em Go.
 
@@ -35,7 +37,7 @@ docker compose up --build
 ```
 
 Cada `compose.yaml` tem um único serviço (a `03` e a `04` têm dois, independentes, para
-comparar as imagens) e traz as variáveis direto no `environment`. A `ANTHROPIC_API_KEY` vem com um valor
+comparar as imagens) e traz as variáveis direto no `environment` (a `07` usa também o `agente.env`, que é o assunto dela; a `07` e a `08` leem a chave do shell). A `ANTHROPIC_API_KEY` vem com um valor
 **fictício**: a interface sobe, mas o agente só responde com uma chave real. Para conversar, troque
 o valor só na sua cópia local e nunca faça commit dela.
 

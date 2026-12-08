@@ -1,0 +1,12 @@
+.venv
+__pycache__
+.env
+*.log
+.git
+.DS_Store
+Dockerfile*
+compose.yaml
+.dockerignore
+CLAUDE.md
+*.env
+dados
