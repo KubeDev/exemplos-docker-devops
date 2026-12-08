@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    image: drivers-de-rede
+    ports:
+      - "8501:8501"
+    networks:
+      - rede-agente
+    depends_on:
+      - postgres
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-sk-ant-chave-ficticia}
+      DATABASE_URL: postgresql://agente:agente@${DB_HOST:-postgres}:5432/conversas
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+
+  postgres:
+    image: postgres:18
+    networks:
+      - rede-agente
+    environment:
+      POSTGRES_USER: agente
+      POSTGRES_PASSWORD: agente
+      POSTGRES_DB: conversas
+
+networks:
+  rede-agente:
+    driver: bridge
