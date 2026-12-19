@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    image: diagnostico
+    ports:
+      - "8501:8501"
+    depends_on:
+      - postgres
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-sk-ant-chave-ficticia}
+      DATABASE_URL: postgresql://agente:agente@postgres:5432/conversas
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: agente
+      POSTGRES_DB: conversas
+      # POSTGRES_PASSWORD: agente

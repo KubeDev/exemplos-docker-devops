@@ -24,10 +24,16 @@ aula.
 | `04-multistage-go` | estágio único × multi-stage (final em Alpine) num serviço Go |
 | `05-dockerfile-para-lint` | Hadolint sobre um Dockerfile com problemas e sobre a versão corrigida, e a porta errada que o lint não pega |
 | `06-publicar-imagem` | publicar a imagem no Docker Hub com nome completo e tag, pela CLI e pelo Compose |
-| `07-variaveis-de-ambiente` | `ENV MODELO` como padrão da imagem, sobrescrito pelo `agente.env` na criação do container, pela CLI (`--env-file`) e pelo Compose (`env_file`), e o `environment` com `${MODELO:-...}` vindo do shell |
+| `07-variaveis-de-ambiente` | `ENV MODELO` como padrão da imagem, sobrescrito pelo `agente.env` (`env_file` do Compose) na criação do container, e o `environment` com `${MODELO}` vindo do shell |
 | `08-volume-e-bind-mount` | a conversa do agente em SQLite (`dados/conversas.db`) na camada de escrita, num volume gerenciado e num bind mount de `./dados`, alternando blocos comentados no `compose.yaml` |
 | `09-drivers-de-rede` | o agente e um Postgres numa rede bridge declarada (`compose.bridge.yaml`) e com `network_mode: host` (`compose.host.yaml`), trocando entre `postgres` e `localhost` no endereço do banco com `DB_HOST` |
 | `10-assistente-kubernetes` | um assistente somente leitura de Kubernetes que consulta o cluster por um MCP server e grava a conversa num Postgres, sem `compose.yaml`: o compose é o assunto da demo |
+| `11-diagnostico` | o agente e um Postgres que sai com código 1 por falta do `POSTGRES_PASSWORD`, diagnosticado pelas fontes do Compose e pelo `docker inspect`, na mão e com o agente de codificação |
+| `12-limites-de-recurso` | o `carga.py` estourando o limite de CPU (throttling) e de memória (OOM kill, exit 137) declarado no `compose.yaml`, e o laço da `restart: on-failure:3` |
+| `13-devcontainer-minimo` | o `devcontainer.json` só com `image`, subido pela Dev Containers CLI e depois pelo VS Code, com o `onde_estou.py` mostrando host × container |
+| `14-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app`; serve três aulas (Compose, agente no host, agente dentro em modo autônomo) |
+| `15-docker-no-devcontainer` | a feature `docker-outside-of-docker` e o nginx de `carga/`, com o bind `./site` quebrado pelo socket e corrigido com `${LOCAL_WORKSPACE_FOLDER:-..}` |
+| `16-devcontainer-furado` | o overlay com `~/.aws-ficticio` montado e chaves AWS de exemplo no `environment`, revisado pelo agente |
 
 **O estado de partida de cada pasta é intencional.** Não "melhore" uma pasta fora da demo dela:
 o problema que ela carrega é o conteúdo da aula.
@@ -41,7 +47,11 @@ o problema que ela carrega é o conteúdo da aula.
   não extraído.
 - **Um serviço por `compose.yaml`.** A `03` e a `04` têm dois serviços independentes só para
   comparar os builds e as imagens lado a lado. A `09` é a primeira com dois serviços que se
-  falam (agente e Postgres), porque a demo de rede depende disso. A `10` não tem compose.
+  falam (agente e Postgres), porque a demo de rede depende disso; a `11` repete a dupla para a
+  demo de diagnóstico. A `10` não tem compose. As `14` a `16` repetem a dupla e somam o overlay
+  `.devcontainer/compose.dev.yaml`; a `15` tem ainda o `carga/compose.yaml`, a carga do nginx.
+- **Uma demo por pasta, com uma exceção:** a `14` serve três aulas, que partem do mesmo estado e
+  não alteram a configuração.
 - **Sem `.env` e sem `.env.example`.** As variáveis ficam no `environment` do `compose.yaml`, com
   valores fictícios. Única exceção: a `07`, cuja demo é o arquivo de ambiente, usa um
   `agente.env` commitado, também só com valores fictícios. Nenhuma aplicação lê `.env` de dentro

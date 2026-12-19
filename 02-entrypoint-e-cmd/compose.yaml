@@ -1,6 +1,7 @@
 services:
   app:
     build: .
+    # command: ["--theme.base=dark"]
     ports:
       - "8501:8501"
     environment:

@@ -6,7 +6,8 @@ Pasta `02`, demo da aula **ENTRYPOINT e CMD: o Processo Principal do Container**
 imagem do agente passa por três passos: só CMD, só ENTRYPOINT e ENTRYPOINT + CMD.
 
 - Os três blocos no fim do `Dockerfile` são o material da demo. O estado commitado é o passo 1
-  ativo e os passos 2 e 3 comentados. Um bloco ativo por vez: com dois `CMD` ativos, vale o último
+  ativo e os passos 2 e 3 comentados. A linha `command` do `compose.yaml` também é material da demo e fica
+  comentada no estado commitado: a demo parte do Compose, não de `docker run`. Um bloco ativo por vez: com dois `CMD` ativos, vale o último
   e o erro passa em silêncio.
 - A ordem das instruções acima dos blocos (`COPY . .` antes do `uv sync`) é igual à da pasta `03`,
   de propósito: corrigi-la aqui anteciparia a demo do cache. Não reordene.

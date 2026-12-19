@@ -21,15 +21,24 @@ O que parece faltar numa pasta costuma ser exatamente o assunto da demo.
 | 08 | [`08-volume-e-bind-mount`](08-volume-e-bind-mount) | A conversa do agente sobreviver ao `down` | Camada de escrita, volume gerenciado e bind mount: o que cada um guarda depois de `stop`, `down` e `down -v` |
 | 09 | [`09-drivers-de-rede`](09-drivers-de-rede) | O agente chegar no Postgres em cada driver de rede | Drivers bridge e host: IP próprio, porta publicada, `localhost` e nome de serviço |
 | 10 | [`10-assistente-kubernetes`](10-assistente-kubernetes) | Colocar de pé um assistente de Kubernetes que você não escreveu | Compose de uma stack com vários serviços, gerado com o agente de codificação |
+| 11 | [`11-diagnostico`](11-diagnostico) | Descobrir por que a página do agente abre com erro | Diagnóstico com `ps`, `logs`, `events`, `stats` e `exec` do Compose e com o `docker inspect`, na mão e com o agente de codificação |
+| 12 | [`12-limites-de-recurso`](12-limites-de-recurso) | Estourar o limite de CPU e de memória de propósito | Limites de CPU e memória no Compose, throttling, OOM kill (exit 137) e restart policy, num teste de estresse |
+| 13 | [`13-devcontainer-minimo`](13-devcontainer-minimo) | Subir o mesmo ambiente pela Dev Containers CLI e pelo VS Code | Especificação Dev Container: `devcontainer.json` com `image`, `remoteUser` e `customizations` |
+| 14 | [`14-devcontainer-compose`](14-devcontainer-compose) | Desenvolver e executar o agente no mesmo projeto Compose | Dev Container com `dockerComposeFile`: `compose.yaml` de execução + overlay de desenvolvimento, features, `postCreateCommand`, agente de codificação no host e dentro do Dev Container |
+| 15 | [`15-docker-no-devcontainer`](15-docker-no-devcontainer) | O agente usar o Docker de dentro do Dev Container | `docker.sock` do host (Docker outside of Docker), containers irmãos e o caminho do bind resolvido no host |
+| 16 | [`16-devcontainer-furado`](16-devcontainer-furado) | Tirar do Dev Container o que expõe o host | Montagem do host e credencial no ambiente, revisadas com o agente de codificação |
 
-As pastas `01`, `02`, `03`, `05`, `06`, `07`, `08` e `09` usam o mesmo agente: uma central da
+As pastas `01`, `02`, `03`, `05`, `06`, `07`, `08`, `09` e `11` usam o mesmo agente: uma central da
 plataforma cloud em Streamlit, com triagem e especialistas de FinOps e Capacidade sobre dados
 simulados. A `04` é um serviço em Go. A `10` é outro agente: um assistente somente leitura que
-consulta um cluster Kubernetes por um MCP server.
+consulta um cluster Kubernetes por um MCP server. A `12` não tem agente: a carga é um script de
+teste de estresse. As pastas `14`, `15` e `16` usam a mesma central dentro de um Dev Container; a `13` é só o
+`devcontainer.json` mínimo.
 
 ## Pré-requisitos
 
 - Docker Engine com Compose v2 (`docker compose`)
+- Para as pastas `13` a `16`: a Dev Containers CLI (`npm install -g @devcontainers/cli`)
 - Para conversar com o agente: uma chave da API da Anthropic
 
 ## Executar uma pasta
@@ -40,7 +49,7 @@ docker compose up --build
 ```
 
 Cada `compose.yaml` tem um único serviço (a `03` e a `04` têm dois, independentes, para
-comparar as imagens; a `09` tem o agente e um Postgres, em dois arquivos: `compose.bridge.yaml` e `compose.host.yaml`) e traz as variáveis direto no `environment` (a `07` usa também o `agente.env`, que é o assunto dela; a `07` e a `08` leem a chave do shell). A `ANTHROPIC_API_KEY` vem com um valor
+comparar as imagens; a `09` tem o agente e um Postgres, em dois arquivos: `compose.bridge.yaml` e `compose.host.yaml`; a `11` também tem o agente e um Postgres) e traz as variáveis direto no `environment` (a `07` usa também o `agente.env`, que é o assunto dela; a `07` e a `08` leem a chave do shell). A `ANTHROPIC_API_KEY` vem com um valor
 **fictício**: a interface sobe, mas o agente só responde com uma chave real. Para conversar, troque
 o valor só na sua cópia local e nunca faça commit dela.
 

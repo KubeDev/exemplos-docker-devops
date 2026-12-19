@@ -15,27 +15,30 @@ outros ficam comentados. O repositório guarda o passo 1 ativo.
 
 ## Executar um passo
 
-Ative o bloco do passo no `Dockerfile`, comente os outros e reconstrua. Só a configuração da
+O `Dockerfile` define o padrão da imagem; o `compose.yaml` sobrescreve na execução. Ative o
+bloco do passo no `Dockerfile`, comente os outros e suba reconstruindo. Só a configuração da
 imagem muda, então o build vem quase todo do cache.
 
 ```bash
-docker compose build
-docker image inspect 02-entrypoint-e-cmd-app --format '{{json .Config.Entrypoint}} {{json .Config.Cmd}}'
+docker compose up -d --build
+docker compose ps --no-trunc
 ```
 
-Suba o agente sem argumento e com um parâmetro de inicialização:
+A coluna COMMAND do `docker compose ps` mostra o comando final do container. A interface fica
+em http://localhost:8501.
+
+Para passar o parâmetro de inicialização, descomente a linha `command` no `compose.yaml` e suba
+de novo. O `command` é o CMD trocado na execução: o `up` recria o container sem reconstruir a
+imagem.
 
 ```bash
-docker compose run --rm --service-ports app
-docker compose run --rm --service-ports app --theme.base=dark
+docker compose up -d
+docker compose ps -a --no-trunc
 ```
 
-A interface fica em http://localhost:8501. O `--service-ports` publica a porta do
-`compose.yaml`, que o `run` não publica por padrão.
-
-| Passo | Sem argumento | Com `--theme.base=dark` |
+| Passo | Sem `command` | Com `command: ["--theme.base=dark"]` |
 |---|---|---|
-| 1 | agente no ar | falha: `--theme.base=dark` substituiu o CMD e não é um executável |
+| 1 | agente no ar | não sobe: `--theme.base=dark` substituiu o CMD e não é um executável |
 | 2 | agente no ar, tema padrão do Streamlit | tema escuro: o argumento foi anexado ao streamlit |
 | 3 | tema claro, o parâmetro padrão do CMD | tema escuro: só o CMD foi trocado |
 

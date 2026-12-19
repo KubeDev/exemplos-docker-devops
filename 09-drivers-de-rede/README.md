@@ -47,9 +47,6 @@ docker network ls
 docker network inspect 09-drivers-de-rede_rede-agente
 # driver bridge, a sub-rede e os dois containers, cada um com seu IP
 
-docker inspect 09-drivers-de-rede-app-1 --format '{{json .NetworkSettings.Networks}}'
-# a rede-agente e o IP do agente
-
 DB_HOST=localhost docker compose -f compose.bridge.yaml up -d
 # recarregue a página: Connection refused em 127.0.0.1:5432
 
@@ -69,8 +66,8 @@ docker compose -f compose.host.yaml up -d
 docker compose -f compose.host.yaml ps
 # coluna PORTS vazia nos dois
 
-docker inspect 09-drivers-de-rede-app-1 --format '{{json .NetworkSettings.Networks}}'
-# a rede host, com "IPAddress": ""
+docker network inspect host
+# driver host, sem sub-rede, e os dois containers com "IPv4Address": ""
 
 DB_HOST=postgres docker compose -f compose.host.yaml up -d
 # recarregue a página: failed to resolve host 'postgres'

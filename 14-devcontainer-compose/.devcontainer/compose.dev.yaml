@@ -1,0 +1,12 @@
+# Overlay de desenvolvimento: só o que muda no serviço app quando ele vira o Dev Container.
+# Os caminhos são relativos ao primeiro arquivo da lista (o compose.yaml da raiz).
+services:
+  app:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    command: sleep infinity
+    volumes:
+      - .:/workspaces/central
+    environment:
+      UV_PROJECT_ENVIRONMENT: /home/vscode/.venv

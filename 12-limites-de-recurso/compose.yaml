@@ -1,0 +1,13 @@
+services:
+  carga:
+    build: .
+    image: limites-de-recurso
+    environment:
+      MODO: ${MODO:-cpu}
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+          cpus: "0.5"
+    memswap_limit: 256m
+    # restart: on-failure:3
