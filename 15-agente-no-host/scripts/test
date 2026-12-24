@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Roda os testes dentro do Dev Container.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+scripts/exec uv run pytest "$@"

@@ -1,0 +1,21 @@
+[project]
+name = "agente-no-host"
+version = "0.1.0"
+description = "Exemplo didatico: uma todolist operada pelo agente de codificacao no host, com scripts que entram no Dev Container"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.1",
+    "psycopg[binary]>=3.3.10",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

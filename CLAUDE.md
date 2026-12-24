@@ -31,9 +31,11 @@ aula.
 | `11-diagnostico` | o agente e um Postgres que sai com código 1 por falta do `POSTGRES_PASSWORD`, diagnosticado pelas fontes do Compose e pelo `docker inspect`, na mão e com o agente de codificação |
 | `12-limites-de-recurso` | o `carga.py` estourando o limite de CPU (throttling) e de memória (OOM kill, exit 137) declarado no `compose.yaml`, e o laço da `restart: on-failure:3` |
 | `13-devcontainer-minimo` | o `devcontainer.json` só com `image`, subido pela Dev Containers CLI e depois pelo VS Code, com o `onde_estou.py` mostrando host × container |
-| `14-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app`; serve três aulas (Compose, agente no host, agente dentro em modo autônomo) |
-| `15-docker-no-devcontainer` | a feature `docker-outside-of-docker` e o nginx de `carga/`, com o bind `./site` quebrado pelo socket e corrigido com `${LOCAL_WORKSPACE_FOLDER:-..}` |
-| `16-devcontainer-furado` | o overlay com `~/.aws-ficticio` montado e chaves AWS de exemplo no `environment`, revisado pelo agente |
+| `14-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app` |
+| `15-agente-no-host` | uma todolist operada pelo agente no host com `scripts/` (`up`, `test`, `exec`, `down`) e a regra no `CLAUDE.md`, partindo do ambiente derrubado |
+| `16-agente-no-devcontainer` | a mesma todolist com o agente dentro, em modo autônomo: `up`, `agente` e `down` no host, `test` no container, e o que sobrevive à recriação |
+| `17-docker-no-devcontainer` | a feature `docker-outside-of-docker` e o nginx de `carga/`, com o bind `./site` quebrado pelo socket e corrigido com `${LOCAL_WORKSPACE_FOLDER:-..}` |
+| `18-devcontainer-furado` | o overlay com `~/.aws-ficticio` montado e chaves AWS de exemplo no `environment`, revisado pelo agente |
 
 **O estado de partida de cada pasta é intencional.** Não "melhore" uma pasta fora da demo dela:
 o problema que ela carrega é o conteúdo da aula.
@@ -48,15 +50,28 @@ o problema que ela carrega é o conteúdo da aula.
 - **Um serviço por `compose.yaml`.** A `03` e a `04` têm dois serviços independentes só para
   comparar os builds e as imagens lado a lado. A `09` é a primeira com dois serviços que se
   falam (agente e Postgres), porque a demo de rede depende disso; a `11` repete a dupla para a
-  demo de diagnóstico. A `10` não tem compose. As `14` a `16` repetem a dupla e somam o overlay
-  `.devcontainer/compose.dev.yaml`; a `15` tem ainda o `carga/compose.yaml`, a carga do nginx.
-- **Uma demo por pasta, com uma exceção:** a `14` serve três aulas, que partem do mesmo estado e
-  não alteram a configuração.
+  demo de diagnóstico. A `10` não tem compose. As `14` a `18` têm aplicação e Postgres e somam o overlay
+  `.devcontainer/compose.dev.yaml`; a `17` tem ainda o `carga/compose.yaml`, a carga do nginx.
+- **Uma demo por pasta.**
+- **O `CLAUDE.md` da `15` e da `16` é parte da demo:** só a regra de operação que o agente do aluno
+  lê. O contexto de manutenção delas fica na seção abaixo.
 - **Sem `.env` e sem `.env.example`.** As variáveis ficam no `environment` do `compose.yaml`, com
   valores fictícios. Única exceção: a `07`, cuja demo é o arquivo de ambiente, usa um
   `agente.env` commitado, também só com valores fictícios. Nenhuma aplicação lê `.env` de dentro
   do container.
 - O agente Python usa `uv` (`pyproject.toml` + `uv.lock` + `.python-version`, todos commitados).
+
+## Manutenção das pastas `15` e `16`
+
+- As duas são a mesma todolist (Flask + Postgres, sem chave de API). Só muda onde o agente roda:
+  alterou a aplicação numa, altere na outra.
+- **Cada pasta tem os seus scripts.** Não unifique com um script que detecta se está dentro ou fora
+  do container.
+- Os testes gravam e leem no Postgres de propósito: sem `scripts/up`, não passam.
+- A `15` não instala o Claude Code no container: o agente usa o login da máquina.
+- Na `16`, o login do Claude Code fica no volume `claude-config` (`~/.claude`, com
+  `CLAUDE_CONFIG_DIR`). O `docker compose down -v` apaga o login.
+- Na `16`, a demo apaga `tests/test_tarefas.py`: o `git restore` só funciona com a pasta commitada.
 
 ## Credenciais
 

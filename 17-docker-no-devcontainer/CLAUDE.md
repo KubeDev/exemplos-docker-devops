@@ -2,7 +2,7 @@
 
 Leia o `README.md` e o `CLAUDE.md` da raiz antes de alterar a pasta.
 
-Pasta `15`, demo da aula **Docker dentro do Dev Container: docker.sock e Docker in Docker**. É a
+Pasta `17`, demo da aula **Docker dentro do Dev Container: docker.sock e Docker in Docker**. É a
 `14` com a feature `docker-outside-of-docker`, o `remoteEnv` com `LOCAL_WORKSPACE_FOLDER` e a
 pasta `carga/`.
 

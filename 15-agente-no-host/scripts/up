@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Sobe o Dev Container e o banco. Pode rodar de novo com o ambiente já de pé.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if ! log=$(devcontainer up --workspace-folder . 2>&1); then
+  echo "$log" | tail -20 >&2
+  echo "O ambiente não subiu. Confira se o Docker está rodando e se a CLI devcontainer está instalada." >&2
+  exit 1
+fi
+
+echo "Ambiente de pé."

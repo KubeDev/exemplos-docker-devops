@@ -2,9 +2,8 @@
 
 Leia o `README.md` e o `CLAUDE.md` da raiz antes de alterar a pasta.
 
-Pasta `14`, demo de três aulas: **Dev Container com Docker Compose**, **Agente no host com Dev
-Container como ambiente** e **Agente dentro do Dev Container em modo autônomo**. Exceção à regra
-de uma demo por pasta: as três partem do mesmo estado e nenhuma altera a configuração.
+Pasta `14`, demo da aula **Dev Container com Docker Compose**. Sem scripts de operação: aqui o
+aluno vê os comandos crus.
 
 - **Opção de montagem: overlay.** O `compose.yaml` é a execução; o `.devcontainer/compose.dev.yaml`
   redefine o mesmo serviço `app` para o desenvolvimento. Não troque por um serviço `dev` separado
@@ -18,8 +17,8 @@ de uma demo por pasta: as três partem do mesmo estado e nenhuma altera a config
   desenvolvimento. Sem `!reset`.
 - `UV_PROJECT_ENVIRONMENT` põe o `.venv` fora do projeto montado: o host não recebe dependências.
 - Base de dev `mcr.microsoft.com/devcontainers/python:3.12-bookworm`: na trixie, a feature
-  `docker-outside-of-docker` da pasta `15` falha. Mantida igual nas `14`, `15` e `16`.
+  `docker-outside-of-docker` da pasta `17` falha. Mantida igual da `14` à `18`.
 - A feature de Node precede a do Claude Code, que a exige.
-- O `tests/` existe para a aula da Forma 1: os testes cobrem só as ferramentas simuladas e rodam
-  sem chave e sem banco.
-- Fora da pasta: Docker dentro do Dev Container (`15`), montagem e credencial do host (`16`).
+- Os testes cobrem só as ferramentas simuladas e rodam sem chave e sem banco.
+- Fora da pasta: agente no host (`15`), agente dentro do Dev Container (`16`), Docker dentro do
+  Dev Container (`17`), montagem e credencial do host (`18`).

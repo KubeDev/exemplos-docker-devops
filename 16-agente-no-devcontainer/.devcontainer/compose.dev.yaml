@@ -1,0 +1,18 @@
+# Overlay de desenvolvimento: só o que muda no serviço app quando ele vira o Dev Container.
+# Os caminhos são relativos ao primeiro arquivo da lista (o compose.yaml da raiz).
+services:
+  app:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    command: sleep infinity
+    volumes:
+      - .:/workspaces/todolist
+      - claude-config:/home/vscode/.claude
+    environment:
+      UV_PROJECT_ENVIRONMENT: /home/vscode/.venv
+      CLAUDE_CONFIG_DIR: /home/vscode/.claude
+
+# O login do Claude Code fica no volume: sobrevive quando o container é recriado.
+volumes:
+  claude-config:

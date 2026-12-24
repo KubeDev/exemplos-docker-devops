@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Derruba o Dev Container e o banco. As tarefas gravadas se perdem.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+docker compose down

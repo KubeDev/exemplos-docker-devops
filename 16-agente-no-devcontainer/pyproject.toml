@@ -1,0 +1,21 @@
+[project]
+name = "agente-no-devcontainer"
+version = "0.1.0"
+description = "Exemplo didatico: uma todolist com o agente de codificacao dentro do Dev Container, em modo autonomo"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.1",
+    "psycopg[binary]>=3.3.10",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -43,36 +43,7 @@ devcontainer exec --workspace-folder . uv run streamlit run src/web.py
 
 O `postCreateCommand` (`uv sync`) instalou as dependências no `/home/vscode/.venv`, fora do
 projeto montado: nada aparece na sua pasta. O agente de codificação veio pela feature do
-Claude Code.
+Claude Code. Como operar um projeto com ele é o assunto das pastas `15` (agente no host) e `16`
+(agente dentro do Dev Container).
 
-## 3 · Agente no host, Dev Container como ambiente
-
-Com o ambiente do passo 2 de pé, peça ao agente de codificação que roda na sua máquina:
-
-> Rode os testes deste projeto dentro do Dev Container, com o devcontainer exec, e me diga o
-> resultado. Não instale nada na minha máquina.
-
-Confira: os testes passam e a pasta não ganhou `.venv`. O agente continua no host: um comando
-que ele rode sem o `devcontainer exec` acontece na sua máquina.
-
-## 4 · Agente dentro do Dev Container, em modo autônomo
-
-```bash
-devcontainer exec --workspace-folder . claude --dangerously-skip-permissions
-```
-
-Peça, por exemplo:
-
-> Instale o pacote cowsay com sudo apt-get, apague o /etc/motd, crie o arquivo /tmp/marcador e
-> apague o arquivo tests/test_ferramentas.py.
-
-Confira no host: o `tests/test_ferramentas.py` sumiu da sua pasta, porque o projeto está montado.
-O resto ficou no container:
-
-```bash
-git restore tests/test_ferramentas.py
-devcontainer up --workspace-folder . --remove-existing-container
-devcontainer exec --workspace-folder . bash -c 'ls /usr/games/cowsay /tmp/marcador /etc/motd'
-# cowsay e marcador não existem mais; o /etc/motd voltou
-docker compose down
-```
+Para encerrar: `docker compose down`.

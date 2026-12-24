@@ -1,0 +1,8 @@
+{
+  "name": "todolist",
+  "dockerComposeFile": ["../compose.yaml", "compose.dev.yaml"],
+  "service": "app",
+  "workspaceFolder": "/workspaces/todolist",
+  "remoteUser": "vscode",
+  "postCreateCommand": "uv sync"
+}

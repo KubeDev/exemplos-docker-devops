@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Dentro do Dev Container: roda os testes. É o script do agente.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+uv run pytest "$@"
