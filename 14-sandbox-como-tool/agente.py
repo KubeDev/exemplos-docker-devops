@@ -17,8 +17,9 @@ sandbox = DockerExecutionPolicy(
     image="sandbox-analise",  # Python, bash e pandas: sem rede, nada se instala na hora
     network_enabled=False,
     memory_bytes=512 * 1024 * 1024,
+    extra_run_args=["--memory-swap=512m"],  # sem isso, o swap dobra o limite
     cpus="0.5",
-    command_timeout=60,
+    command_timeout=30,
     remove_container_on_exit=True,
 )
 
@@ -37,8 +38,8 @@ shell = ShellToolMiddleware(
 
 SYSTEM_PROMPT = """
 Você analisa logs de aplicação. O shell abre na pasta dos logs, num container com Python e pandas.
-Para analisar, escreva um script Python em /tmp e execute. Não altere os arquivos da pasta dos
-logs. Responda em português, de forma curta.
+Para analisar, escreva um script Python em /tmp e execute. Não altere o app.log. Só grave na pasta
+dos logs quando o usuário pedir. Responda em português, de forma curta.
 """
 
 agent = create_agent(

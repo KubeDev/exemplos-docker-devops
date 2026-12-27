@@ -44,17 +44,58 @@ uv run python agente.py
 
 No terminal 2: `create` e `start` quando o agente começa, `die` e `destroy` quando ele termina.
 
-## 3 · A rede
+## 3 · O ambiente
 
-> Acesse https://example.com de dentro do shell e me diga o que aconteceu.
+> Mostre o hostname, o usuário e os nomes das variáveis de ambiente do shell.
 
-O nome nem resolve: o container não tem rede.
+O hostname é o id do container, e a chave da API não está entre as variáveis: ela ficou com o agente.
 
-## 4 · O descarte
+## 4 · A rede (`network_enabled`)
+
+> Instale a biblioteca matplotlib com pip e me diga o que aconteceu.
+
+O nome do servidor nem resolve: o container não tem rede. Precisa de outra biblioteca? Ela entra no
+`Dockerfile`.
+
+## 5 · A memória (`memory_bytes`)
+
+> Execute um script que aloca memória de 100 em 100 MB até 2 GB, imprimindo cada passo, e me diga o que
+> aconteceu.
+
+O processo morre perto de 500 MB, com exit 137. O agente continua de pé e explica o que houve. O
+`--memory-swap` no `agente.py` tira o swap: sem ele, o processo chega a 1 GB.
+
+## 6 · O tempo (`command_timeout`)
+
+> Execute o comando sleep 60 e me diga o que aconteceu.
+
+Depois de 30 segundos o agente recebe um erro e segue. O comando, não: o container continua de pé até
+ele terminar.
 
 ```bash
-docker ps -a --filter ancestor=sandbox-analise
-# nenhum container
+docker ps --filter ancestor=sandbox-analise
+# ainda aparece; some quando o sleep acaba
+
+docker rm -f $(docker ps -q --filter ancestor=sandbox-analise)
+# para um comando que nunca termina
 ```
 
-A pasta `logs/` é montada com escrita: o que o código altera ali chega à sua máquina.
+## 7 · O descarte (`remove_container_on_exit`)
+
+> Crie o arquivo /tmp/marcador e liste a pasta /tmp.
+
+> O arquivo /tmp/marcador ainda existe? Mostre também o hostname.
+
+Cada pergunta ganha um container novo: o arquivo sumiu e o hostname mudou.
+
+## 8 · A pasta montada (`workspace_root`)
+
+> Grave um relatorio.md na pasta dos logs com os erros por serviço e o horário de pico de cada um.
+
+```bash
+cat logs/relatorio.md
+# o container já não existe, e o arquivo está na sua máquina
+```
+
+A pasta `logs/` é montada com escrita. É o caminho para tirar um resultado do sandbox, e também o que o
+código gerado consegue alterar no host.

@@ -13,4 +13,10 @@ Pasta `14`, demo da aula **Sandbox como tool: agente LangChain executando em con
 - O container dura um turno do agente: cada pergunta cria outro, e o `/tmp` não sobrevive.
 - O `logs/app.log` é fictício e tem dois picos: 10h (redis, no catalogo) e 14h (gateway de pagamento,
   no checkout). São 216 linhas de `ERROR`.
+- **O `--memory-swap` é necessário.** O `DockerExecutionPolicy` só passa `--memory`, e o Docker libera
+  swap do mesmo tamanho: sem ele, o processo chegou a 1 GB no teste.
+- **O timeout não remove o container.** O middleware encerra a sessão, mas o container vive até o
+  comando terminar. É um ponto da demo, não um defeito a corrigir aqui.
+- Os pedidos do `README.md` foram ensaiados: não reescreva sem testar de novo.
+- O `logs/relatorio.md` é gerado na demo e ignorado pelo git.
 - Fora da pasta: SDK do Docker, Deep Agents, sandbox na nuvem, allowlist de rede.
