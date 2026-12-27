@@ -30,7 +30,7 @@ aula.
 | `10-assistente-kubernetes` | um assistente somente leitura de Kubernetes que consulta o cluster por um MCP server e grava a conversa num Postgres, sem `compose.yaml`: o compose é o assunto da demo |
 | `11-diagnostico` | o agente e um Postgres que sai com código 1 por falta do `POSTGRES_PASSWORD`, diagnosticado pelas fontes do Compose e pelo `docker inspect`, na mão e com o agente de codificação |
 | `12-limites-de-recurso` | o `carga.py` estourando o limite de CPU (throttling) e de memória (OOM kill, exit 137) declarado no `compose.yaml`, e o laço da `restart: on-failure:3` |
-| `13-agente-mcp-docker` | um agente LangChain no host investiga a stack da `11` pelo `mcp-server-docker`, só com `list_containers` e `fetch_container_logs` |
+| `13-agente-mcp-docker` | um agente LangChain, numa página na `8502`, investiga a stack da `11` pelo `mcp-server-docker` em HTTP, tudo no Compose, só com `list_containers` e `fetch_container_logs` |
 | `14-sandbox-como-tool` | um agente LangChain no host analisa `logs/app.log` com o `ShellToolMiddleware` e a `DockerExecutionPolicy` |
 | `15-devcontainer-minimo` | o `devcontainer.json` só com `image`, subido pela Dev Containers CLI e depois pelo VS Code, com o `onde_estou.py` mostrando host × container |
 | `16-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app` |
@@ -53,7 +53,7 @@ o problema que ela carrega é o conteúdo da aula.
 - **Um serviço por `compose.yaml`.** A `03` e a `04` têm dois serviços independentes só para
   comparar os builds e as imagens lado a lado. A `09` é a primeira com dois serviços que se
   falam (agente e Postgres), porque a demo de rede depende disso; a `11` repete a dupla para a
-  demo de diagnóstico, e a `13` repete a da `11`. A `10` e a `21` não têm compose, e o da `14` só constrói a
+  demo de diagnóstico, e a `13` repete a da `11` e soma o agente e o MCP server. A `10` e a `21` não têm compose, e o da `14` só constrói a
   imagem do sandbox. As `16` a `20` têm aplicação e Postgres e somam o overlay
   `.devcontainer/compose.dev.yaml`; a `19` tem ainda o `carga/compose.yaml`, a carga do nginx.
 - **Uma demo por pasta.**

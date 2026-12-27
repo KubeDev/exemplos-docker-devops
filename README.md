@@ -38,7 +38,7 @@ plataforma cloud em Streamlit, com triagem e especialistas de FinOps e Capacidad
 simulados. A `04` é um serviço em Go. A `10` é outro agente: um assistente somente leitura que
 consulta um cluster Kubernetes por um MCP server. A `12` não tem agente: a carga é um script de
 teste de estresse. A `13` tem, além da central, o agente que a investiga; a `14` é um agente que analisa
-logs. Os dois rodam na sua máquina, pelo terminal. As pastas `16`, `19` e `20` usam a mesma central dentro de um Dev Container; a `15` é só o
+logs, na sua máquina, pelo terminal. As pastas `16`, `19` e `20` usam a mesma central dentro de um Dev Container; a `15` é só o
 `devcontainer.json` mínimo. A `17` e a `18` são uma todolist em Flask com Postgres, sem chave de
 API na aplicação. A `21` é só o guia de comandos: o projeto dela é um repositório à parte, o
 `escala-plantao`.
@@ -47,7 +47,7 @@ API na aplicação. A `21` é só o guia de comandos: o projeto dela é um repos
 
 - Docker Engine com Compose v2 (`docker compose`)
 - Para as pastas `15` a `20`: a Dev Containers CLI (`npm install -g @devcontainers/cli`)
-- Para as pastas `13` e `14`: o [`uv`](https://docs.astral.sh/uv/) e uma chave real da Anthropic
+- Para a pasta `13`: uma chave real da Anthropic; para a `14`, também o [`uv`](https://docs.astral.sh/uv/)
 - Para a pasta `21`: o [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`)
 - Para conversar com o agente: uma chave da API da Anthropic
 
@@ -59,7 +59,7 @@ docker compose up --build
 ```
 
 Cada `compose.yaml` tem um único serviço (a `03` e a `04` têm dois, independentes, para
-comparar as imagens; a `09` tem o agente e um Postgres, em dois arquivos: `compose.bridge.yaml` e `compose.host.yaml`; a `11`, a `13` e as `16` a `20` também têm a aplicação e um Postgres) e traz as variáveis direto no `environment` (a `07` usa também o `agente.env`, que é o assunto dela; a `07` e a `08` leem a chave do shell). A `ANTHROPIC_API_KEY` vem com um valor
+comparar as imagens; a `09` tem o agente e um Postgres, em dois arquivos: `compose.bridge.yaml` e `compose.host.yaml`; a `11`, a `13` e as `16` a `20` também têm a aplicação e um Postgres, e a `13` soma o agente e o MCP server) e traz as variáveis direto no `environment` (a `07` usa também o `agente.env`, que é o assunto dela; a `07` e a `08` leem a chave do shell). A `ANTHROPIC_API_KEY` vem com um valor
 **fictício**: a interface sobe, mas o agente só responde com uma chave real. Para conversar, troque
 o valor só na sua cópia local e nunca faça commit dela.
 

@@ -8,4 +8,4 @@ Dockerfile*
 compose*.yaml
 .dockerignore
 CLAUDE.md
-agente.py
+mcp-docker
