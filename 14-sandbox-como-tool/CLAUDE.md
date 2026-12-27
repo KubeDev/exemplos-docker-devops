@@ -17,6 +17,10 @@ Pasta `14`, demo da aula **Sandbox como tool: agente LangChain executando em con
   swap do mesmo tamanho: sem ele, o processo chegou a 1 GB no teste.
 - **O timeout não remove o container.** O middleware encerra a sessão, mas o container vive até o
   comando terminar. É um ponto da demo, não um defeito a corrigir aqui.
-- Os pedidos do `README.md` foram ensaiados: não reescreva sem testar de novo.
+- Os pedidos do `README.md` foram ensaiados: não reescreva sem testar de novo. Faltam ensaiar com o
+  modelo os de 27/12/2026: Fibonacci, média e p95, pasta acima dos logs e a seção 10. Nesse dia o
+  prompt de sistema também mudou, então vale repassar os antigos.
+- A pasta montada tem no container o mesmo caminho do host: `/Users/...` existe lá dentro, só com
+  `logs/`. Por isso o pedido lista a pasta acima, e não `/Users`.
 - O `logs/relatorio.md` é gerado na demo e ignorado pelo git.
 - Fora da pasta: SDK do Docker, Deep Agents, sandbox na nuvem, allowlist de rede.

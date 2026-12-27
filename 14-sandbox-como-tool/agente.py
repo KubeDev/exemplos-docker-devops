@@ -37,9 +37,10 @@ shell = ShellToolMiddleware(
 # ---------------------------------------------------------------------------
 
 SYSTEM_PROMPT = """
-Você analisa logs de aplicação. O shell abre na pasta dos logs, num container com Python e pandas.
-Para analisar, escreva um script Python em /tmp e execute. Não altere o app.log. Só grave na pasta
-dos logs quando o usuário pedir. Responda em português, de forma curta.
+Você executa código Python e comandos de shell, e analisa logs de aplicação. O shell abre na pasta
+dos logs, num container com Python e pandas. Quando a tarefa pedir código, escreva um script Python em
+/tmp e execute. Não altere o app.log. Só grave na pasta dos logs quando o usuário pedir. Responda em
+português, de forma curta.
 """
 
 agent = create_agent(
