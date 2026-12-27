@@ -1,4 +1,4 @@
-# 13 · Dev Container mínimo, pela CLI e pelo VS Code
+# 15 · Dev Container mínimo, pela CLI e pelo VS Code
 
 O menor Dev Container que funciona: um `devcontainer.json` com uma imagem. A pergunta da demo:
 **o mesmo arquivo serve a clientes diferentes?** Aqui, a Dev Containers CLI e o VS Code.
@@ -31,7 +31,7 @@ devcontainer exec --workspace-folder . python onde_estou.py
 ```
 
 A CLI monta a raiz do repositório git, não só esta pasta: por isso a pasta aparece como
-`/workspaces/exemplos-docker-devops/13-devcontainer-minimo`.
+`/workspaces/exemplos-docker-devops/15-devcontainer-minimo`.
 
 A CLI não tem `down`. Para encerrar, remova o container pelo label que ela grava:
 

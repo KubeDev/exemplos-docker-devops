@@ -1,4 +1,4 @@
-# 14 · Dev Container com Docker Compose: desenvolvimento e execução
+# 16 · Dev Container com Docker Compose: desenvolvimento e execução
 
 A central da plataforma com o Postgres, num projeto que roda de dois jeitos:
 
@@ -15,7 +15,7 @@ primeiro. O overlay redefine o mesmo serviço `app` e traz só o que muda no des
 "service": "app"
 ```
 
-Os dois modos são o mesmo projeto Compose (`14-devcontainer-compose`): suba um de cada vez.
+Os dois modos são o mesmo projeto Compose (`16-devcontainer-compose`): suba um de cada vez.
 
 A chave da Anthropic tem um valor fictício como padrão. Para o agente de codificação e a central
 responderem, exporte a chave real no shell antes de subir (`export ANTHROPIC_API_KEY=...`) e
@@ -43,7 +43,7 @@ devcontainer exec --workspace-folder . uv run streamlit run src/web.py
 
 O `postCreateCommand` (`uv sync`) instalou as dependências no `/home/vscode/.venv`, fora do
 projeto montado: nada aparece na sua pasta. O agente de codificação veio pela feature do
-Claude Code. Como operar um projeto com ele é o assunto das pastas `15` (agente no host) e `16`
+Claude Code. Como operar um projeto com ele é o assunto das pastas `17` (agente no host) e `18`
 (agente dentro do Dev Container).
 
 Para encerrar: `docker compose down`.
