@@ -30,7 +30,7 @@ aula.
 | `10-assistente-kubernetes` | um assistente somente leitura de Kubernetes que consulta o cluster por um MCP server e grava a conversa num Postgres, sem `compose.yaml`: o compose é o assunto da demo |
 | `11-diagnostico` | o agente e um Postgres que sai com código 1 por falta do `POSTGRES_PASSWORD`, diagnosticado pelas fontes do Compose e pelo `docker inspect`, na mão e com o agente de codificação |
 | `12-limites-de-recurso` | o `carga.py` estourando o limite de CPU (throttling) e de memória (OOM kill, exit 137) declarado no `compose.yaml`, e o laço da `restart: on-failure:3` |
-| `13-agente-mcp-docker` | um agente LangChain, numa página na `8502`, investiga a stack da `11` pelo `mcp-server-docker` em HTTP, tudo no Compose, só com `list_containers` e `fetch_container_logs` |
+| `13-agente-mcp-docker` | um agente LangChain, numa página na `8502`, investiga a stack da `11` pelo `mcp-server-docker` em HTTP, tudo no Compose e pode operar o Docker da máquina: recebe todas as tools e recursos |
 | `14-sandbox-como-tool` | um agente LangChain no host analisa `logs/app.log` com o `ShellToolMiddleware` e a `DockerExecutionPolicy` |
 | `15-devcontainer-minimo` | o `devcontainer.json` só com `image`, subido pela Dev Containers CLI e depois pelo VS Code, com o `onde_estou.py` mostrando host × container |
 | `16-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app` |

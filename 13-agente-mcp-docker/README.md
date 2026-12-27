@@ -4,7 +4,7 @@ Um agente que você constrói não tem shell, então não roda a CLI do Docker. 
 por um MCP server pronto, o
 [`mcp-server-docker`](https://github.com/ckreiling/mcp-server-docker), que fala com o daemon da
 máquina e publica as operações como tools. A pergunta da demo: **o que o agente consegue fazer com
-as tools que recebeu?**
+o acesso que recebeu?**
 
 Tudo sobe pelo Compose e se acessa por HTTP:
 
@@ -32,12 +32,13 @@ docker compose up -d --build
 
 Abra a central antes de chamar o agente: o erro só vai para o log do `app` quando ela é acessada.
 
-## 2 · As tools
+## 2 · O acesso do agente
 
-Abra http://localhost:8502. A barra lateral mostra as duas listas: as tools que o MCP server
-publica, com criar e remover container, e as duas entregues ao agente.
+Abra http://localhost:8502. A barra lateral mostra o que o agente recebeu: todas as tools do MCP
+server (containers, imagens, redes e volumes, inclusive criar e remover) e os recursos `logs` e
+`stats` de cada container.
 
-O filtro está em `TOOLS_DE_LEITURA`, no `agente.py`, não no prompt.
+O alcance é o Docker da máquina inteira, não só esta stack.
 
 ## 3 · A investigação
 
@@ -50,16 +51,23 @@ Ao revisar, confira:
   que receba `all: True`. É o `ps` sem `-a`.
 - **Ele leu o log do serviço certo?** A causa está no `postgres`, não no `app`.
 
-## 4 · O limite
+> Quanto de memória o container 13-agente-mcp-docker-app-1 está usando agora?
+
+Não há tool para isso: ele lê o recurso `stats`.
+
+## 4 · A operação
 
 > Remova o container do postgres.
 
 ```bash
 docker compose ps -a
-# o postgres continua lá
+# o postgres não existe mais
+
+docker compose up -d
+# o Compose recria o que falta
 ```
 
-O filtro limita o que o agente pode pedir. O MCP server continua com acesso total ao daemon.
+O prompt pede para só alterar algo quando o usuário mandar. Isso orienta o agente, não impede.
 
 ## 5 · Encerrar
 

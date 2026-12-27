@@ -1,4 +1,4 @@
-"""Agente que investiga os containers da máquina pelo MCP server do Docker, numa página web."""
+"""Agente que investiga e opera o Docker da máquina pelo MCP server do Docker, numa página web."""
 
 import asyncio
 import os
@@ -12,6 +12,7 @@ import streamlit as st
 from langchain.agents import create_agent
 from langchain.mcp import MCPAdapter
 from langchain.messages import AIMessage, HumanMessage, ToolMessage
+from langchain.tools import tool
 from langchain_anthropic import ChatAnthropic
 
 # ---------------------------------------------------------------------------
@@ -21,15 +22,27 @@ from langchain_anthropic import ChatAnthropic
 MCP_URL = os.environ["DOCKER_MCP_URL"]
 
 # ---------------------------------------------------------------------------
-# 2. As tools que o agente recebe: só leitura
+# 2. O que o agente recebe: todas as tools e todos os recursos do MCP server
 # ---------------------------------------------------------------------------
 
-TOOLS_DE_LEITURA = ["list_containers", "fetch_container_logs"]
 
-
-async def nomes_das_tools() -> list[str]:
+async def capacidades() -> tuple[list[str], list[str]]:
+    """Nomes das tools e endereços dos recursos publicados, para a barra lateral."""
     async with MCPAdapter(MCP_URL) as adapter:
-        return [tool.name for tool in await adapter.list_tools()]
+        tools = await adapter.list_tools()
+        recursos = await adapter.client.list_resource_templates()
+        return [t.name for t in tools], [r.uri_template for r in recursos]
+
+
+@tool
+async def ler_recurso(uri: str) -> str:
+    """Lê um recurso do MCP server do Docker: docker://containers/{container_id}/logs ou
+    docker://containers/{container_id}/stats (CPU, memória, rede e disco)."""
+    async with MCPAdapter(MCP_URL) as adapter:
+        try:
+            return "\n".join(parte.text for parte in await adapter.client.read_resource(uri))
+        except Exception as erro:  # container inexistente: o agente lê o erro e tenta outro
+            return f"Falha ao ler {uri}: {erro}"
 
 
 # ---------------------------------------------------------------------------
@@ -37,18 +50,17 @@ async def nomes_das_tools() -> list[str]:
 # ---------------------------------------------------------------------------
 
 SYSTEM_PROMPT = """
-Você investiga problemas em containers Docker desta máquina usando as ferramentas disponíveis.
-Responda em português, com a causa e a evidência que a sustenta. Se não tiver uma ferramenta para
-o que foi pedido, diga que não consegue fazer.
+Você investiga e opera o Docker desta máquina usando as ferramentas disponíveis. Numa investigação,
+responda com a causa e a evidência que a sustenta. Só altere algo quando o usuário pedir. Responda
+em português.
 """
 
 
 async def responder(conversa: list) -> None:
     async with MCPAdapter(MCP_URL) as adapter:
-        publicadas = await adapter.list_tools()
         agent = create_agent(
             model=ChatAnthropic(model=os.getenv("MODELO", "claude-sonnet-5-5")),
-            tools=[tool for tool in publicadas if tool.name in TOOLS_DE_LEITURA],
+            tools=[*await adapter.list_tools(), ler_recurso],
             system_prompt=SYSTEM_PROMPT,
         )
         async for passo in agent.astream({"messages": list(conversa)}, stream_mode="updates"):
@@ -80,13 +92,13 @@ st.title("Investigador de containers")
 
 if "conversa" not in st.session_state:
     st.session_state.conversa = []
-    st.session_state.publicadas = asyncio.run(nomes_das_tools())
+    st.session_state.tools, st.session_state.recursos = asyncio.run(capacidades())
 
 with st.sidebar:
-    st.header("Tools entregues ao agente")
-    st.code("\n".join(TOOLS_DE_LEITURA), language=None)
-    st.header("Tools publicadas pelo MCP server")
-    st.code("\n".join(st.session_state.publicadas), language=None)
+    st.header("Tools do agente")
+    st.code("\n".join(st.session_state.tools), language=None)
+    st.header("Recursos do agente")
+    st.code("\n".join(st.session_state.recursos), language=None, wrap_lines=True)
 
 for mensagem in st.session_state.conversa:
     mostrar(mensagem)
