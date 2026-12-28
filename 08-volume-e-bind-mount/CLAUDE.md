@@ -22,4 +22,4 @@ bind mount de `./dados`.
   fora da imagem.
 - Os passos 2 e 3 vêm comentados no `compose.yaml`. Descomentar um bloco por vez é o caminho da
   demo; nunca os dois `volumes` do serviço ao mesmo tempo.
-- Fora da pasta: tmpfs e o `docker.sock` montado (Cap 05 e Cap 06 do módulo).
+- Fora da pasta: tmpfs e o `docker.sock` montado (Cap 04 e Cap 05 do módulo).

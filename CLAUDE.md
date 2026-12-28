@@ -27,17 +27,16 @@ aula.
 | `07-variaveis-de-ambiente` | `ENV MODELO` como padrão da imagem, sobrescrito pelo `agente.env` (`env_file` do Compose) na criação do container, e o `environment` com `${MODELO}` vindo do shell |
 | `08-volume-e-bind-mount` | a conversa do agente em SQLite (`dados/conversas.db`) na camada de escrita, num volume gerenciado e num bind mount de `./dados`, alternando blocos comentados no `compose.yaml` |
 | `09-drivers-de-rede` | o agente e um Postgres numa rede bridge declarada (`compose.bridge.yaml`) e com `network_mode: host` (`compose.host.yaml`), trocando entre `postgres` e `localhost` no endereço do banco com `DB_HOST` |
-| `10-diagnostico` | o agente e um Postgres que sai com código 1 por falta do `POSTGRES_PASSWORD`, diagnosticado pelas fontes do Compose e pelo `docker inspect`, na mão e com o agente de codificação |
-| `11-limites-de-recurso` | o `carga.py` estourando o limite de CPU (throttling) e de memória (OOM kill, exit 137) declarado no `compose.yaml`, e o laço da `restart: on-failure:3` |
-| `12-agente-mcp-docker` | um agente LangChain, numa página na `8502`, investiga a stack da `10` pelo `mcp-server-docker` em HTTP, tudo no Compose e pode operar o Docker da máquina: recebe todas as tools e recursos |
-| `13-sandbox-como-tool` | um agente LangChain no host analisa `logs/app.log` com o `ShellToolMiddleware` e a `DockerExecutionPolicy` |
-| `14-devcontainer-minimo` | o `devcontainer.json` só com `image`, subido pela Dev Containers CLI e depois pelo VS Code, com o `onde_estou.py` mostrando host × container |
-| `15-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app` |
-| `16-agente-no-host` | uma todolist operada pelo agente no host com `scripts/` (`up`, `test`, `exec`, `down`) e a regra no `CLAUDE.md`, partindo do ambiente derrubado |
-| `17-agente-no-devcontainer` | a mesma todolist com o agente dentro, em modo autônomo: `up`, `agente` e `down` no host, `test` no container, e o que sobrevive à recriação |
-| `18-docker-no-devcontainer` | a feature `docker-outside-of-docker` e o nginx de `carga/`, com o bind `./site` quebrado pelo socket e corrigido com `${LOCAL_WORKSPACE_FOLDER:-..}` |
-| `19-devcontainer-furado` | o overlay com `~/.aws-ficticio` montado e chaves AWS de exemplo no `environment`, revisado pelo agente |
-| `20-agente-em-microvm` | o guia do Docker Sandboxes em modo clone sobre o repositório `escala-plantao` |
+| `10-limites-de-recurso` | o `carga.py` estourando o limite de CPU (throttling) e de memória (OOM kill, exit 137) declarado no `compose.yaml`, e o laço da `restart: on-failure:3` |
+| `11-agente-mcp-docker` | um agente LangChain, numa página na `8502`, investiga a central, com um Postgres que sai com código 1 por falta do `POSTGRES_PASSWORD`, pelo `mcp-server-docker` em HTTP, tudo no Compose e pode operar o Docker da máquina: recebe todas as tools e recursos |
+| `12-sandbox-como-tool` | um agente LangChain no host analisa `logs/app.log` com o `ShellToolMiddleware` e a `DockerExecutionPolicy` |
+| `13-devcontainer-minimo` | o `devcontainer.json` só com `image`, subido pela Dev Containers CLI e depois pelo VS Code, com o `onde_estou.py` mostrando host × container |
+| `14-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app` |
+| `15-agente-no-host` | uma todolist operada pelo agente no host com `scripts/` (`up`, `test`, `exec`, `down`) e a regra no `CLAUDE.md`, partindo do ambiente derrubado |
+| `16-agente-no-devcontainer` | a mesma todolist com o agente dentro, em modo autônomo: `up`, `agente` e `down` no host, `test` no container, e o que sobrevive à recriação |
+| `17-docker-no-devcontainer` | a feature `docker-outside-of-docker` e o nginx de `carga/`, com o bind `./site` quebrado pelo socket e corrigido com `${LOCAL_WORKSPACE_FOLDER:-..}` |
+| `18-devcontainer-furado` | o overlay com `~/.aws-ficticio` montado e chaves AWS de exemplo no `environment`, revisado pelo agente |
+| `19-agente-em-microvm` | o guia do Docker Sandboxes em modo clone sobre o repositório `escala-plantao` |
 
 **O estado de partida de cada pasta é intencional.** Não "melhore" uma pasta fora da demo dela:
 o problema que ela carrega é o conteúdo da aula.
@@ -51,12 +50,12 @@ o problema que ela carrega é o conteúdo da aula.
   não extraído.
 - **Um serviço por `compose.yaml`.** A `03` e a `04` têm dois serviços independentes só para
   comparar os builds e as imagens lado a lado. A `09` é a primeira com dois serviços que se
-  falam (agente e Postgres), porque a demo de rede depende disso; a `10` repete a dupla para a
-  demo de diagnóstico, e a `12` repete a da `10` e soma o agente e o MCP server. A `20` não tem compose, e o da `13` só constrói a
-  imagem do sandbox. As `15` a `19` têm aplicação e Postgres e somam o overlay
-  `.devcontainer/compose.dev.yaml`; a `18` tem ainda o `carga/compose.yaml`, a carga do nginx.
+  falam (agente e Postgres), porque a demo de rede depende disso; a `11`
+  repete a dupla e soma o agente e o MCP server. A `19` não tem compose, e o da `12` só constrói a
+  imagem do sandbox. As `14` a `18` têm aplicação e Postgres e somam o overlay
+  `.devcontainer/compose.dev.yaml`; a `17` tem ainda o `carga/compose.yaml`, a carga do nginx.
 - **Uma demo por pasta.**
-- **O `CLAUDE.md` da `16` e da `17` é parte da demo:** só a regra de operação que o agente do aluno
+- **O `CLAUDE.md` da `15` e da `16` é parte da demo:** só a regra de operação que o agente do aluno
   lê. O contexto de manutenção delas fica na seção abaixo.
 - **Sem `.env` e sem `.env.example`.** As variáveis ficam no `environment` do `compose.yaml`, com
   valores fictícios. Única exceção: a `07`, cuja demo é o arquivo de ambiente, usa um
@@ -64,17 +63,17 @@ o problema que ela carrega é o conteúdo da aula.
   do container.
 - O agente Python usa `uv` (`pyproject.toml` + `uv.lock` + `.python-version`, todos commitados).
 
-## Manutenção das pastas `16` e `17`
+## Manutenção das pastas `15` e `16`
 
 - As duas são a mesma todolist (Flask + Postgres, sem chave de API). Só muda onde o agente roda:
   alterou a aplicação numa, altere na outra.
 - **Cada pasta tem os seus scripts.** Não unifique com um script que detecta se está dentro ou fora
   do container.
 - Os testes gravam e leem no Postgres de propósito: sem `scripts/up`, não passam.
-- A `16` não instala o Claude Code no container: o agente usa o login da máquina.
-- Na `17`, o login do Claude Code fica no volume `claude-config` (`~/.claude`, com
+- A `15` não instala o Claude Code no container: o agente usa o login da máquina.
+- Na `16`, o login do Claude Code fica no volume `claude-config` (`~/.claude`, com
   `CLAUDE_CONFIG_DIR`). O `docker compose down -v` apaga o login.
-- Na `17`, a demo apaga `tests/test_tarefas.py`: o `git restore` só funciona com a pasta commitada.
+- Na `16`, a demo apaga `tests/test_tarefas.py`: o `git restore` só funciona com a pasta commitada.
 
 ## Credenciais
 
