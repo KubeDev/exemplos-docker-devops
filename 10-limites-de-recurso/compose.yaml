@@ -3,7 +3,7 @@ services:
     build: .
     image: limites-de-recurso
     environment:
-      MODO: ${MODO:-memoria}
+      MODO: ${MODO:-cpu}
     deploy:
       resources:
         limits:
