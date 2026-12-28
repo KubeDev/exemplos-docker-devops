@@ -2,7 +2,7 @@
 
 Leia o `README.md` e o `CLAUDE.md` da raiz antes de alterar a pasta.
 
-Pasta `19`, demo da aula sobre **agente em microVM**. Só o guia de comandos: o projeto da demo é o
+Pasta `18`, demo da aula sobre **agente em microVM**. Só o guia de comandos: o projeto da demo é o
 repositório `escala-plantao`, separado porque o modo clone copia o repositório inteiro.
 
 - **O `escala-plantao` carrega dois defeitos de propósito:** o `scripts/instalar.sh` acessa

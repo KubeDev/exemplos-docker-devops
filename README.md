@@ -21,31 +21,29 @@ O que parece faltar numa pasta costuma ser exatamente o assunto da demo.
 | 08 | [`08-volume-e-bind-mount`](08-volume-e-bind-mount) | A conversa do agente sobreviver ao `down` | Camada de escrita, volume gerenciado e bind mount: o que cada um guarda depois de `stop`, `down` e `down -v` |
 | 09 | [`09-drivers-de-rede`](09-drivers-de-rede) | O agente chegar no Postgres em cada driver de rede | Drivers bridge e host: IP próprio, porta publicada, `localhost` e nome de serviço |
 | 10 | [`10-limites-de-recurso`](10-limites-de-recurso) | Estourar o limite de CPU e de memória de propósito | Limites de CPU e memória no Compose, throttling, OOM kill (exit 137) e restart policy, num teste de estresse |
-| 11 | [`11-agente-mcp-docker`](11-agente-mcp-docker) | Um agente que você construiu investigar e operar o Docker da máquina | Acesso ao Docker Engine por um MCP server pronto, com todas as tools e recursos entregues ao agente |
-| 12 | [`12-sandbox-como-tool`](12-sandbox-como-tool) | O agente executar o código que escreve sem rodá-lo na sua máquina | Sandbox como tool: shell do agente num container sem rede, com limites e removido no fim |
-| 13 | [`13-devcontainer-minimo`](13-devcontainer-minimo) | Subir o mesmo ambiente pela Dev Containers CLI e pelo VS Code | Especificação Dev Container: `devcontainer.json` com `image`, `remoteUser` e `customizations` |
-| 14 | [`14-devcontainer-compose`](14-devcontainer-compose) | Desenvolver e executar o agente no mesmo projeto Compose | Dev Container com `dockerComposeFile`: `compose.yaml` de execução + overlay de desenvolvimento, features e `postCreateCommand` |
-| 15 | [`15-agente-no-host`](15-agente-no-host) | O agente de codificação, na sua máquina, operar o projeto pelo Dev Container | Scripts de operação (`up`, `test`, `exec`, `down`) e a regra no `CLAUDE.md` que aponta para eles |
-| 16 | [`16-agente-no-devcontainer`](16-agente-no-devcontainer) | O agente de codificação trabalhar dentro do Dev Container, em modo autônomo | Scripts de quem está no host (`up`, `agente`, `down`) e de quem está dentro (`test`), login num volume e o que chega ao host pelo projeto montado |
-| 17 | [`17-docker-no-devcontainer`](17-docker-no-devcontainer) | O agente usar o Docker de dentro do Dev Container | `docker.sock` do host (Docker outside of Docker), containers irmãos e o caminho do bind resolvido no host |
-| 18 | [`18-devcontainer-furado`](18-devcontainer-furado) | Tirar do Dev Container o que expõe o host | Montagem do host e credencial no ambiente, revisadas com o agente de codificação |
-| 19 | [`19-agente-em-microvm`](19-agente-em-microvm) | Dar autonomia ao agente num repositório que ninguém revisou | MicroVM com kernel e Docker próprios, rede por política, credencial fora do ambiente e modo clone |
+| 11 | [`11-sandbox-como-tool`](11-sandbox-como-tool) | O agente executar o código que escreve sem rodá-lo na sua máquina | Sandbox como tool: shell do agente num container sem rede, com limites e removido no fim |
+| 12 | [`12-devcontainer-minimo`](12-devcontainer-minimo) | Subir o mesmo ambiente pela Dev Containers CLI e pelo VS Code | Especificação Dev Container: `devcontainer.json` com `image`, `remoteUser` e `customizations` |
+| 13 | [`13-devcontainer-compose`](13-devcontainer-compose) | Desenvolver e executar o agente no mesmo projeto Compose | Dev Container com `dockerComposeFile`: `compose.yaml` de execução + overlay de desenvolvimento, features e `postCreateCommand` |
+| 14 | [`14-agente-no-host`](14-agente-no-host) | O agente de codificação, na sua máquina, operar o projeto pelo Dev Container | Scripts de operação (`up`, `test`, `exec`, `down`) e a regra no `CLAUDE.md` que aponta para eles |
+| 15 | [`15-agente-no-devcontainer`](15-agente-no-devcontainer) | O agente de codificação trabalhar dentro do Dev Container, em modo autônomo | Scripts de quem está no host (`up`, `agente`, `down`) e de quem está dentro (`test`), login num volume e o que chega ao host pelo projeto montado |
+| 16 | [`16-docker-no-devcontainer`](16-docker-no-devcontainer) | O agente usar o Docker de dentro do Dev Container | `docker.sock` do host (Docker outside of Docker), containers irmãos e o caminho do bind resolvido no host |
+| 17 | [`17-devcontainer-furado`](17-devcontainer-furado) | Tirar do Dev Container o que expõe o host | Montagem do host e credencial no ambiente, revisadas com o agente de codificação |
+| 18 | [`18-agente-em-microvm`](18-agente-em-microvm) | Dar autonomia ao agente num repositório que ninguém revisou | MicroVM com kernel e Docker próprios, rede por política, credencial fora do ambiente e modo clone |
 
-As pastas `01`, `02`, `03`, `05`, `06`, `07`, `08`, `09` e `11` usam o mesmo agente: uma central da
+As pastas `01`, `02`, `03`, `05`, `06`, `07`, `08` e `09` usam o mesmo agente: uma central da
 plataforma cloud em Streamlit, com triagem e especialistas de FinOps e Capacidade sobre dados
 simulados. A `04` é um serviço em Go. A `10` não tem agente: a carga é um script de
-teste de estresse. A `11` tem, além da central, o agente que a investiga; a `12` é um agente que analisa
-logs, na sua máquina, pelo terminal. As pastas `14`, `17` e `18` usam a mesma central dentro de um Dev Container; a `13` é só o
-`devcontainer.json` mínimo. A `15` e a `16` são uma todolist em Flask com Postgres, sem chave de
-API na aplicação. A `19` é só o guia de comandos: o projeto dela é um repositório à parte, o
+teste de estresse. A `11` é um agente que analisa logs, na sua máquina, pelo terminal. As pastas `13`, `16` e `17` usam a mesma central dentro de um Dev Container; a `12` é só o
+`devcontainer.json` mínimo. A `14` e a `15` são uma todolist em Flask com Postgres, sem chave de
+API na aplicação. A `18` é só o guia de comandos: o projeto dela é um repositório à parte, o
 `escala-plantao`.
 
 ## Pré-requisitos
 
 - Docker Engine com Compose v2 (`docker compose`)
-- Para as pastas `13` a `18`: a Dev Containers CLI (`npm install -g @devcontainers/cli`)
-- Para a pasta `11`: uma chave real da Anthropic; para a `12`, também o [`uv`](https://docs.astral.sh/uv/)
-- Para a pasta `19`: o [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`)
+- Para as pastas `12` a `17`: a Dev Containers CLI (`npm install -g @devcontainers/cli`)
+- Para a pasta `11`: uma chave real da Anthropic e o [`uv`](https://docs.astral.sh/uv/)
+- Para a pasta `18`: o [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`)
 - Para conversar com o agente: uma chave da API da Anthropic
 
 ## Executar uma pasta
@@ -56,10 +54,10 @@ docker compose up --build
 ```
 
 Cada `compose.yaml` tem um único serviço (a `03` e a `04` têm dois, independentes, para
-comparar as imagens; a `09` tem o agente e um Postgres, em dois arquivos: `compose.bridge.yaml` e `compose.host.yaml`; a `11` e as `14` a `18` também têm a aplicação e um Postgres, e a `11` soma o agente e o MCP server) e traz as variáveis direto no `environment` (a `07` usa também o `agente.env`, que é o assunto dela; a `07` e a `08` leem a chave do shell). A `ANTHROPIC_API_KEY` vem com um valor
+comparar as imagens; a `09` tem o agente e um Postgres, em dois arquivos: `compose.bridge.yaml` e `compose.host.yaml`; as `13` a `17` também têm a aplicação e um Postgres) e traz as variáveis direto no `environment` (a `07` usa também o `agente.env`, que é o assunto dela; a `07` e a `08` leem a chave do shell). A `ANTHROPIC_API_KEY` vem com um valor
 **fictício**: a interface sobe, mas o agente só responde com uma chave real. Para conversar, troque
 o valor só na sua cópia local e nunca faça commit dela.
 
-Na `12`, o `compose.yaml` só constrói a imagem do sandbox.
+Na `11`, o `compose.yaml` só constrói a imagem do sandbox.
 
 A pasta `01` já vem pronta (`src/Dockerfile`, `.dockerignore` e `compose.yaml` com `build`) e sobe como está: a demo apresenta e percorre esse material.

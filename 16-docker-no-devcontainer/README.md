@@ -1,6 +1,6 @@
 # 17 · Docker dentro do Dev Container pelo `docker.sock`
 
-O Dev Container da pasta `14` com mais uma feature: `docker-outside-of-docker`. Ela instala a CLI
+O Dev Container da pasta `13` com mais uma feature: `docker-outside-of-docker`. Ela instala a CLI
 do Docker e monta o `docker.sock` do host. O agente passa a usar o Docker de dentro do Dev
 Container, mas o daemon é o do host.
 

@@ -2,7 +2,7 @@
 
 Leia o `README.md` e o `CLAUDE.md` da raiz antes de alterar a pasta.
 
-Pasta `12`, demo da aula **Sandbox como tool: agente LangChain executando em container**.
+Pasta `11`, demo da aula **Sandbox como tool: agente LangChain executando em container**.
 
 - **Um arquivo Python só.** A política, o middleware e o agente ficam no `agente.py`.
 - O `compose.yaml` existe só para o `docker compose build`. Não rode `up`: o container termina na

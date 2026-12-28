@@ -31,7 +31,7 @@ devcontainer exec --workspace-folder . python onde_estou.py
 ```
 
 A CLI monta a raiz do repositório git, não só esta pasta: por isso a pasta aparece como
-`/workspaces/exemplos-docker-devops/13-devcontainer-minimo`.
+`/workspaces/exemplos-docker-devops/12-devcontainer-minimo`.
 
 A CLI não tem `down`. Para encerrar, remova o container pelo label que ela grava:
 

@@ -2,8 +2,8 @@
 
 Leia o `README.md` e o `CLAUDE.md` da raiz antes de alterar a pasta.
 
-Pasta `17`, demo da aula **Docker dentro do Dev Container: docker.sock e Docker in Docker**. É a
-`14` com a feature `docker-outside-of-docker`, o `remoteEnv` com `LOCAL_WORKSPACE_FOLDER` e a
+Pasta `16`, demo da aula **Docker dentro do Dev Container: docker.sock e Docker in Docker**. É a
+`13` com a feature `docker-outside-of-docker`, o `remoteEnv` com `LOCAL_WORKSPACE_FOLDER` e a
 pasta `carga/`.
 
 - **O defeito é o estado de partida.** O volume de `carga/compose.yaml` é `./site`, que pelo socket

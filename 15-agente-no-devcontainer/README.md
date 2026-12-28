@@ -1,6 +1,6 @@
 # 16 · Agente dentro do Dev Container, em modo autônomo
 
-A todolist da pasta `15`, agora com o agente de codificação dentro do Dev Container.
+A todolist da pasta `14`, agora com o agente de codificação dentro do Dev Container.
 
 | Script | Onde roda | O que faz |
 |---|---|---|
