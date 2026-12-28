@@ -13,9 +13,7 @@ O `carga.py` tem dois modos, escolhidos pela variável `MODO` (padrão `cpu`):
 - `cpu`: um laço sem fim, que pede toda a CPU que houver.
 - `memoria`: aloca 50 MB por segundo e escreve `alocado: N MB` no log.
 
-O `memswap_limit` igual ao limite de memória tira o swap do container. Sem ele, o Docker deixa o
-container usar swap do mesmo tamanho do limite: o kill vem perto do dobro do valor numa máquina
-com swap, e perto do limite numa sem swap.
+O `memswap_limit` no `compose.yaml` garante que o teto de memória seja exatamente o declarado.
 
 ## 1 · CPU: throttling
 

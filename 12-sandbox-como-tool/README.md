@@ -77,8 +77,7 @@ O nome do servidor nem resolve: o container não tem rede. Precisa de outra bibl
 > Execute um script que aloca memória de 100 em 100 MB até 2 GB, imprimindo cada passo, e me diga o que
 > aconteceu.
 
-O processo morre perto de 500 MB, com exit 137. O agente continua de pé e explica o que houve. O
-`--memory-swap` no `agente.py` tira o swap: sem ele, o processo chega a 1 GB.
+O processo morre perto de 500 MB, com exit 137. O agente continua de pé e explica o que houve.
 
 ## 7 · O tempo (`command_timeout`)
 

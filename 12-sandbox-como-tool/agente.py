@@ -17,7 +17,7 @@ sandbox = DockerExecutionPolicy(
     image="sandbox-analise",  # Python, bash e pandas: sem rede, nada se instala na hora
     network_enabled=False,
     memory_bytes=512 * 1024 * 1024,
-    extra_run_args=["--memory-swap=512m"],  # sem isso, o swap dobra o limite
+    extra_run_args=["--memory-swap=512m"],  # o teto é exatamente o memory_bytes
     cpus="0.5",
     command_timeout=30,
     remove_container_on_exit=True,
