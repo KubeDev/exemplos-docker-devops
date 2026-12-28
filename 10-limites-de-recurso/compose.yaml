@@ -3,11 +3,10 @@ services:
     build: .
     image: limites-de-recurso
     environment:
-      MODO: ${MODO:-cpu}
+      MODO: ${MODO:-memoria}
     deploy:
       resources:
         limits:
           memory: 256m
-          cpus: "0.5"
-    memswap_limit: 256m
-    # restart: on-failure:3
+          cpus: "0.5" 
+    restart: on-failure:3
