@@ -13,8 +13,6 @@ O `carga.py` tem dois modos, escolhidos pela variável `MODO` (padrão `cpu`):
 - `cpu`: um laço sem fim, que pede toda a CPU que houver.
 - `memoria`: aloca 50 MB por segundo e escreve `alocado: N MB` no log.
 
-O `memswap_limit` no `compose.yaml` garante que o teto de memória seja exatamente o declarado.
-
 ## 1 · CPU: throttling
 
 ```bash
@@ -34,7 +32,8 @@ docker compose down
 MODO=memoria docker compose up -d
 
 docker compose logs -f carga
-# alocado: 50 MB ... alocado: 250 MB, e o log para: o processo não escreve erro nenhum
+# alocado: 50 MB, 100 MB, 150 MB... e o log para: o processo não escreve erro nenhum
+# o último valor varia de uma máquina para outra e pode passar de 256 MB
 # a última linha é do Compose, não do processo: carga-1 exited with code 137
 
 docker compose ps -a
@@ -57,7 +56,7 @@ docker compose events
 
 # terminal 1
 MODO=memoria docker compose up -d
-# espere o terminal 2 mostrar o quarto die (uns 30 segundos)
+# espere o terminal 2 mostrar o quarto die (uns 40 segundos)
 
 docker compose ps -a
 # Exited (137): o serviço reiniciou, morreu de novo e o Docker desistiu

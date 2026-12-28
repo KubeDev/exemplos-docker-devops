@@ -9,4 +9,4 @@ services:
         limits:
           memory: 256m
           cpus: "0.5" 
-    restart: on-failure:3
+    #restart: on-failure:3

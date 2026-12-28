@@ -13,8 +13,9 @@ restart policy.
   `OOMKilled` e sem exit 137.
 - O `MODO` vem do shell (`${MODO:-cpu}`), como o `DB_HOST` da `09`: nada é editado para trocar
   de modo. O padrão é `cpu`, primeiro passo da demo.
-- **O `memswap_limit: 256m` não sai.** Sem ele, o Docker libera swap do tamanho do limite e o kill
-  vem perto de 500 MB no Docker Desktop e perto de 256 MB num host sem swap.
+- Sem `memswap_limit`: swap saiu da aula. O Docker libera swap do tamanho do limite, e o kill vem
+  perto de 500 MB no Docker Desktop e perto de 256 MB num host sem swap. Não escreva um valor exato
+  no `README.md`.
 - O `TETO_MB` do `carga.py` é proteção para quem rodar sem limite: o script para de alocar em
   2 GB.
 - O `restart: on-failure:3` fica comentado: descomentar é o passo 3 da demo.
