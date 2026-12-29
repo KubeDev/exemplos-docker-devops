@@ -4,9 +4,5 @@
   "service": "app",
   "workspaceFolder": "/workspaces/central",
   "remoteUser": "vscode",
-  "features": {
-    "ghcr.io/devcontainers/features/node:1": {},
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
-  },
   "postCreateCommand": "uv sync"
 }

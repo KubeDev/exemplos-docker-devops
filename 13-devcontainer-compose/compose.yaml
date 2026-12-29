@@ -5,6 +5,8 @@ services:
       - "8501:8501"
     depends_on:
       - postgres
+    networks:
+      - aula-dev
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-sk-ant-chave-ficticia}
       DATABASE_URL: postgresql://agente:agente@postgres:5432/conversas
@@ -13,7 +15,13 @@ services:
 
   postgres:
     image: postgres:18
+    networks:
+      - aula-dev
     environment:
       POSTGRES_USER: agente
       POSTGRES_PASSWORD: agente
       POSTGRES_DB: conversas
+
+networks:
+  aula-dev:
+    driver: bridge
