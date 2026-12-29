@@ -61,18 +61,6 @@ o problema que ela carrega é o conteúdo da aula.
   do container.
 - O agente Python usa `uv` (`pyproject.toml` + `uv.lock` + `.python-version`, todos commitados).
 
-## Manutenção das pastas `14` e `15`
-
-- As duas são a mesma todolist (Flask + Postgres, sem chave de API). Só muda onde o agente roda:
-  alterou a aplicação numa, altere na outra.
-- **Cada pasta tem os seus scripts.** Não unifique com um script que detecta se está dentro ou fora
-  do container.
-- Os testes gravam e leem no Postgres de propósito: sem `scripts/up`, não passam.
-- A `14` não instala o Claude Code no container: o agente usa o login da máquina.
-- Na `15`, o login do Claude Code fica no volume `claude-config` (`~/.claude`, com
-  `CLAUDE_CONFIG_DIR`). O `docker compose down -v` apaga o login.
-- Na `15`, a demo apaga `tests/test_tarefas.py`: o `git restore` só funciona com a pasta commitada.
-
 ## Credenciais
 
 **Este repositório é público.** Nenhuma chave real entra em arquivo, imagem ou commit. Para
