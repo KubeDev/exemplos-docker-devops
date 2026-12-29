@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-# No host: abre o Claude Code dentro do Dev Container, em modo autônomo.
-set -euo pipefail
-cd "$(dirname "$0")/.."
-
-devcontainer exec --workspace-folder . claude --dangerously-skip-permissions "$@"

@@ -32,7 +32,7 @@ aula.
 | `12-devcontainer-minimo` | o `devcontainer.json` só com `image`, subido pela Dev Containers CLI e depois pelo VS Code, com o `onde_estou.py` mostrando host × container |
 | `13-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app` |
 | `14-agente-no-host` | uma todolist operada pelo agente no host com `scripts/` (`up`, `test`, `exec`, `down`) e a regra no `CLAUDE.md`, partindo do ambiente derrubado |
-| `15-agente-no-devcontainer` | a mesma todolist com o agente dentro, em modo autônomo: `up`, `agente` e `down` no host, `test` no container, e o que sobrevive à recriação |
+| `15-agente-no-devcontainer` | a mesma todolist com o agente dentro, em modo autônomo: `run` e `test` executados direto no container, e o que sobrevive à recriação |
 | `16-docker-no-devcontainer` | a feature `docker-outside-of-docker` e o nginx de `carga/`, com o bind `./site` quebrado pelo socket e corrigido com `${LOCAL_WORKSPACE_FOLDER:-..}` |
 | `17-devcontainer-furado` | o overlay com `~/.aws-ficticio` montado e chaves AWS de exemplo no `environment`, revisado pelo agente |
 | `18-agente-em-microvm` | o guia do Docker Sandboxes em modo clone sobre o repositório `escala-plantao` |

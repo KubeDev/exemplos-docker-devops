@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Inicia a aplicação na porta 8000.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+uv run python src/app.py

@@ -6,4 +6,4 @@ pé e as dependências estão instaladas.
 ## Operação
 
 - `scripts/test`: roda os testes. Rode antes de entregar uma alteração.
-- `scripts/up`, `scripts/agente` e `scripts/down` são do usuário, no host. Não funcionam aqui dentro.
+- `scripts/run`: inicia a aplicação na porta 8000. Fica em primeiro plano até ser encerrado.
