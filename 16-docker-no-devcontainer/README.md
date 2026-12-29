@@ -1,7 +1,7 @@
-# 17 · Docker dentro do Dev Container pelo `docker.sock`
+# 16 · Docker dentro do Dev Container pelo `docker.sock`
 
-O Dev Container da pasta `13` com mais uma feature: `docker-outside-of-docker`. Ela instala a CLI
-do Docker e monta o `docker.sock` do host. O agente passa a usar o Docker de dentro do Dev
+O Dev Container da pasta `13` com o Claude Code e a feature `docker-outside-of-docker`, que instala
+a CLI do Docker e monta o `docker.sock` do host. O agente passa a usar o Docker de dentro do Dev
 Container, mas o daemon é o do host.
 
 | | Docker outside of Docker (esta pasta) | Docker in Docker |

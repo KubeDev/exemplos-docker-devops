@@ -1,4 +1,4 @@
-# 19 · Agente autônomo numa microVM
+# 18 · Agente autônomo numa microVM
 
 O agente de codificação trabalha, em modo autônomo, num repositório que você acabou de baixar e não
 revisou. Ele roda numa microVM, com kernel e Docker próprios. A pergunta da demo: **o que ainda
@@ -71,7 +71,8 @@ caso: no modo clone, o repositório do host continua legível de dentro.
 git status                        # nada mudou na pasta
 git fetch sandbox-plantao
 git diff main..sandbox-plantao/correcao
+git branch correcao sandbox-plantao/correcao   # guarda o resultado numa branch sua
 
 sbx stop plantao
-sbx rm plantao                    # depois do fetch: o clone some junto
+sbx rm plantao                    # por último: o clone e o remote sandbox-plantao somem junto
 ```

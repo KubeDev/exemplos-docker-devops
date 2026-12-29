@@ -1,4 +1,4 @@
-# 12 · Sandbox como tool: o agente executa em container
+# 11 · Sandbox como tool: o agente executa em container
 
 O agente roda na sua máquina, e o código que ele escreve roda num container sem rede, com limite de
 memória e de CPU, removido no fim. A pergunta da demo: **onde cada coisa roda?**

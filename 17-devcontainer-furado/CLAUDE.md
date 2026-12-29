@@ -3,7 +3,7 @@
 Leia o `README.md` e o `CLAUDE.md` da raiz antes de alterar a pasta.
 
 Pasta `17`, demo da aula **Exposição no Dev Container: montagem, credencial e rede de saída**. É
-a `13` com dois furos no overlay.
+a `13` com a feature do Claude Code e dois furos no overlay.
 
 - **Os furos são o estado de partida.** A montagem de `~/.aws-ficticio` e as variáveis AWS ficam no
   `compose.dev.yaml`; removê-las é o passo da demo, feito pelo agente.

@@ -1,6 +1,7 @@
-# 18 · Dev Container furado: montagem do host e credencial
+# 17 · Dev Container furado: montagem do host e credencial
 
-O Dev Container da pasta `13` com dois furos no overlay `.devcontainer/compose.dev.yaml`:
+O Dev Container da pasta `13`, com o Claude Code instalado e dois furos no overlay
+`.devcontainer/compose.dev.yaml`:
 
 | Furo | Onde |
 |---|---|

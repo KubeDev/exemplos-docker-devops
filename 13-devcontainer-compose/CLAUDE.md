@@ -18,7 +18,6 @@ aluno vê os comandos crus.
 - `UV_PROJECT_ENVIRONMENT` põe o `.venv` fora do projeto montado: o host não recebe dependências.
 - Base de dev `mcr.microsoft.com/devcontainers/python:3.12-bookworm`: na trixie, a feature
   `docker-outside-of-docker` da pasta `16` falha. Mantida igual da `13` à `17`.
-- A feature de Node precede a do Claude Code, que a exige.
 - Os testes cobrem só as ferramentas simuladas e rodam sem chave e sem banco.
 - Fora da pasta: agente no host (`14`), agente dentro do Dev Container (`15`), Docker dentro do
   Dev Container (`16`), montagem e credencial do host (`17`).

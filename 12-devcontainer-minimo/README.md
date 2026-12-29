@@ -1,4 +1,4 @@
-# 13 · Dev Container mínimo, pela CLI e pelo VS Code
+# 12 · Dev Container mínimo, pela CLI e pelo VS Code
 
 O menor Dev Container que funciona: um `devcontainer.json` com uma imagem. A pergunta da demo:
 **o mesmo arquivo serve a clientes diferentes?** Aqui, a Dev Containers CLI e o VS Code.
@@ -7,7 +7,7 @@ O menor Dev Container que funciona: um `devcontainer.json` com uma imagem. A per
 |---|---|
 | `image` | a imagem de onde o ambiente nasce |
 | `remoteUser` | o usuário com que os comandos rodam lá dentro |
-| `customizations` | o que é de uma ferramenta só (aqui, a extensão Python do VS Code) |
+| `customizations` | o que é de uma ferramenta só (aqui, as extensões Python e Docker do VS Code) |
 
 O `onde_estou.py` mostra onde o processo roda: sistema, versão do Python, usuário e pasta.
 

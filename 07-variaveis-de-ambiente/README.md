@@ -57,4 +57,4 @@ docker compose down
 ```
 
 A interface fica em http://localhost:8501. Sem a `ANTHROPIC_API_KEY` no shell, a chave chega
-vazia: a interface sobe, mas o agente não responde.
+vazia: o container sobe, mas a página fica em branco. Os passos com `printenv` funcionam assim mesmo.

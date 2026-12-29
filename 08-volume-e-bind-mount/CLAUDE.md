@@ -18,7 +18,7 @@ bind mount de `./dados`.
 - O `Dockerfile` cria `/app/dados` com dono `1000`. Sem isso o volume gerenciado nasce com dono
   root e o agente não grava. Não remova.
 - A pasta `dados/` vem no repositório (com `.gitkeep`) para o bind mount não criar a pasta com
-  dono root num host Linux. O `.gitignore` ignora `dados/*.db`; o `.dockerignore` mantém `dados`
+  dono root num host Linux. O `.gitignore` ignora `dados/*`, menos o `.gitkeep`; o `.dockerignore` mantém `dados`
   fora da imagem.
 - Os passos 2 e 3 vêm comentados no `compose.yaml`. Descomentar um bloco por vez é o caminho da
   demo; nunca os dois `volumes` do serviço ao mesmo tempo.

@@ -1,11 +1,11 @@
-# 14 · Dev Container com Docker Compose: desenvolvimento e execução
+# 13 · Dev Container com Docker Compose: desenvolvimento e execução
 
 A central da plataforma com o Postgres, num projeto que roda de dois jeitos:
 
 | Modo | Arquivos | O serviço `app` |
 |---|---|---|
 | Execução | `compose.yaml` + `Dockerfile` | roda o Streamlit |
-| Desenvolvimento | `compose.yaml` + `.devcontainer/compose.dev.yaml` + `.devcontainer/Dockerfile` | fica de pé com `sleep infinity`, com o projeto montado, para você e o agente trabalharem dentro |
+| Desenvolvimento | `compose.yaml` + `.devcontainer/compose.dev.yaml` + `.devcontainer/Dockerfile` | fica de pé com `sleep infinity`, com o projeto montado, para você trabalhar dentro |
 
 O `devcontainer.json` aponta para os dois arquivos, nessa ordem: o segundo sobrescreve o
 primeiro. O overlay redefine o mesmo serviço `app` e traz só o que muda no desenvolvimento.
@@ -17,9 +17,8 @@ primeiro. O overlay redefine o mesmo serviço `app` e traz só o que muda no des
 
 Os dois modos são o mesmo projeto Compose (`13-devcontainer-compose`): suba um de cada vez.
 
-A chave da Anthropic tem um valor fictício como padrão. Para o agente de codificação e a central
-responderem, exporte a chave real no shell antes de subir (`export ANTHROPIC_API_KEY=...`) e
-nunca a grave em arquivo.
+A chave da Anthropic tem um valor fictício como padrão. Para a central responder, exporte a chave
+real no shell antes de subir (`export ANTHROPIC_API_KEY=...`) e nunca a grave em arquivo.
 
 ## 1 · Execução
 
@@ -42,8 +41,7 @@ devcontainer exec --workspace-folder . uv run streamlit run src/web.py
 ```
 
 O `postCreateCommand` (`uv sync`) instalou as dependências no `/home/vscode/.venv`, fora do
-projeto montado: nada aparece na sua pasta. O agente de codificação veio pela feature do
-Claude Code. Como operar um projeto com ele é o assunto das pastas `14` (agente no host) e `15`
-(agente dentro do Dev Container).
+projeto montado: nada aparece na sua pasta. Como operar um projeto com um agente de codificação é o
+assunto das pastas `14` (agente no host) e `15` (agente dentro do Dev Container).
 
 Para encerrar: `docker compose down`.
