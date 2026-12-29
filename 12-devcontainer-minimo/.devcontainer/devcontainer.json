@@ -4,7 +4,7 @@
   "remoteUser": "vscode",
   "customizations": {
     "vscode": {
-      "extensions": ["ms-python.python"]
+      "extensions": ["ms-python.python", "ms-azuretools.vscode-docker"]
     }
   }
 }
