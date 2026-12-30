@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Roda os testes num container da aplicação. O Compose sobe o banco antes.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+docker compose run --rm --build app /app/.venv/bin/pytest -p no:cacheprovider "$@"

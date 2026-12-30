@@ -33,9 +33,7 @@ aula.
 | `13-devcontainer-compose` | o `compose.yaml` de execução e o overlay `.devcontainer/compose.dev.yaml` redefinindo o `app` |
 | `14-agente-no-host` | uma todolist operada pelo agente no host com `scripts/` (`up`, `test`, `exec`, `down`) e a regra no `CLAUDE.md`, partindo do ambiente derrubado |
 | `15-agente-no-devcontainer` | a mesma todolist com o agente dentro, em modo autônomo: `run` e `test` executados direto no container, e o que sobrevive à recriação |
-| `16-docker-no-devcontainer` | a feature `docker-outside-of-docker` e o nginx de `carga/`, com o bind `./site` quebrado pelo socket e corrigido com `${LOCAL_WORKSPACE_FOLDER:-..}` |
-| `17-devcontainer-furado` | o overlay com `~/.aws-ficticio` montado e chaves AWS de exemplo no `environment`, revisado pelo agente |
-| `18-agente-em-microvm` | o guia do Docker Sandboxes em modo clone sobre o repositório `escala-plantao` |
+| `16-agente-em-microvm` | a mesma todolist com o agente numa microVM do Docker Sandboxes, com o projeto montado: o agente sobe a stack no Docker dele, com `scripts/` (`up`, `test`) |
 
 **O estado de partida de cada pasta é intencional.** Não "melhore" uma pasta fora da demo dela:
 o problema que ela carrega é o conteúdo da aula.
@@ -49,11 +47,11 @@ o problema que ela carrega é o conteúdo da aula.
   não extraído.
 - **Um serviço por `compose.yaml`.** A `03` e a `04` têm dois serviços independentes só para
   comparar os builds e as imagens lado a lado. A `09` é a primeira com dois serviços que se
-  falam (agente e Postgres), porque a demo de rede depende disso. A `18` não tem compose, e o da `11` só constrói a
-  imagem do sandbox. As `13` a `17` têm aplicação e Postgres e somam o overlay
-  `.devcontainer/compose.dev.yaml`; a `16` tem ainda o `carga/compose.yaml`, a carga do nginx.
+  falam (agente e Postgres), porque a demo de rede depende disso. O da `11` só constrói a imagem do
+  sandbox. As `13` a `16` têm aplicação e Postgres; as `13` a `15` somam o overlay
+  `.devcontainer/compose.dev.yaml`.
 - **Uma demo por pasta.**
-- **O `CLAUDE.md` da `14` e da `15` é parte da demo:** só a regra de operação que o agente do aluno
+- **O `CLAUDE.md` da `14`, da `15` e da `16` é parte da demo:** só a regra de operação que o agente do aluno
   lê. O contexto de manutenção delas fica na seção abaixo.
 - **Sem `.env` e sem `.env.example`.** As variáveis ficam no `environment` do `compose.yaml`, com
   valores fictícios. Única exceção: a `07`, cuja demo é o arquivo de ambiente, usa um

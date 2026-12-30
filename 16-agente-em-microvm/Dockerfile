@@ -5,13 +5,13 @@ RUN pip install --no-cache-dir uv==0.13.10
 WORKDIR /app
 RUN useradd --create-home --uid 1000 app
 
+# Com as dependências de teste: os testes rodam nesta mesma imagem
 COPY pyproject.toml uv.lock .python-version ./
-RUN uv sync --frozen --no-dev --no-install-project
+RUN uv sync --frozen
 
 COPY . /app
-RUN uv sync --frozen --no-dev
 
 USER 1000
 
-EXPOSE 8501
-CMD ["/app/.venv/bin/streamlit", "run", "src/web.py"]
+EXPOSE 8000
+CMD ["/app/.venv/bin/python", "src/app.py"]

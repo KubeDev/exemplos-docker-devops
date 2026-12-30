@@ -8,5 +8,4 @@ Dockerfile*
 compose*.yaml
 .dockerignore
 CLAUDE.md
-.devcontainer
-tests
+scripts

@@ -16,8 +16,7 @@ aluno vê os comandos crus.
 - A porta `8501` vem herdada do `compose.yaml` (listas se somam no merge) e é usada no
   desenvolvimento. Sem `!reset`.
 - `UV_PROJECT_ENVIRONMENT` põe o `.venv` fora do projeto montado: o host não recebe dependências.
-- Base de dev `mcr.microsoft.com/devcontainers/python:3.12-bookworm`: na trixie, a feature
-  `docker-outside-of-docker` da pasta `16` falha. Mantida igual da `13` à `17`.
+- Base de dev `mcr.microsoft.com/devcontainers/python:3.12-bookworm`, igual da `13` à `15`.
 - Os testes cobrem só as ferramentas simuladas e rodam sem chave e sem banco.
-- Fora da pasta: agente no host (`14`), agente dentro do Dev Container (`15`), Docker dentro do
-  Dev Container (`16`), montagem e credencial do host (`17`).
+- Fora da pasta: agente no host (`14`), agente dentro do Dev Container (`15`), agente em
+  microVM (`16`).

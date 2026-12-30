@@ -26,26 +26,23 @@ O que parece faltar numa pasta costuma ser exatamente o assunto da demo.
 | 13 | [`13-devcontainer-compose`](13-devcontainer-compose) | Desenvolver e executar o agente no mesmo projeto Compose | Dev Container com `dockerComposeFile`: `compose.yaml` de execução + overlay de desenvolvimento e `postCreateCommand` |
 | 14 | [`14-agente-no-host`](14-agente-no-host) | O agente de codificação, na sua máquina, operar o projeto pelo Dev Container | Scripts de operação (`up`, `test`, `exec`, `down`) e a regra no `CLAUDE.md` que aponta para eles |
 | 15 | [`15-agente-no-devcontainer`](15-agente-no-devcontainer) | O agente de codificação trabalhar dentro do Dev Container, em modo autônomo | Scripts que rodam direto no container (`run`, `test`), login num volume e o que chega ao host pelo projeto montado |
-| 16 | [`16-docker-no-devcontainer`](16-docker-no-devcontainer) | O agente usar o Docker de dentro do Dev Container | `docker.sock` do host (Docker outside of Docker), containers irmãos e o caminho do bind resolvido no host |
-| 17 | [`17-devcontainer-furado`](17-devcontainer-furado) | Tirar do Dev Container o que expõe o host | Montagem do host e credencial no ambiente, revisadas com o agente de codificação |
-| 18 | [`18-agente-em-microvm`](18-agente-em-microvm) | Dar autonomia ao agente num repositório que ninguém revisou | MicroVM com kernel e Docker próprios, rede por política, credencial fora do ambiente e modo clone |
+| 16 | [`16-agente-em-microvm`](16-agente-em-microvm) | Dar autonomia e Docker ao agente sem entregar o da sua máquina | MicroVM com kernel e Docker próprios, rede por política e credencial fora do ambiente |
 
 As pastas `01`, `02`, `03`, `05`, `06`, `07`, `08` e `09` usam o mesmo agente: uma central da
 plataforma cloud em Streamlit, com triagem e especialistas de FinOps e Capacidade sobre dados
 simulados. A `04` é um serviço em Go. A `10` não tem agente: a carga é um script de
-teste de estresse. A `11` é um agente que analisa logs, na sua máquina, pelo terminal. As pastas `13`, `16` e `17` usam a mesma central dentro de um Dev Container; a `12` é só o
-`devcontainer.json` mínimo. A `14` e a `15` são uma todolist em Flask com Postgres, sem chave de
-API na aplicação. A `18` é só o guia de comandos: o projeto dela é um repositório à parte, o
-`escala-plantao`.
+teste de estresse. A `11` é um agente que analisa logs, na sua máquina, pelo terminal. A pasta `13` usa a mesma central dentro de um Dev Container; a `12` é só o
+`devcontainer.json` mínimo. A `14`, a `15` e a `16` são a mesma todolist em Flask com
+Postgres, sem chave de API na aplicação: muda só onde o agente de codificação roda.
 
 ## Pré-requisitos
 
 - Docker Engine com Compose v2 (`docker compose`)
 - Para a pasta `05`: o [Hadolint](https://github.com/hadolint/hadolint)
 - Para a pasta `06`: uma conta no [Docker Hub](https://hub.docker.com/)
-- Para as pastas `12` a `17`: a Dev Containers CLI (`npm install -g @devcontainers/cli`)
+- Para as pastas `12` a `15`: a Dev Containers CLI (`npm install -g @devcontainers/cli`)
 - Para a pasta `11`: uma chave real da Anthropic e o [`uv`](https://docs.astral.sh/uv/)
-- Para a pasta `18`: o [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`)
+- Para a pasta `16`: o [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`)
 - Para conversar com o agente: uma chave da API da Anthropic
 
 ## Executar uma pasta
@@ -59,7 +56,7 @@ Cada `compose.yaml` tem um único serviço, com estas exceções:
 
 - a `03` e a `04` têm dois, independentes, para comparar as imagens;
 - a `09` tem o agente e um Postgres, em dois arquivos: `compose.bridge.yaml` e `compose.host.yaml`;
-- as `13` a `17` têm a aplicação e um Postgres.
+- as `13` a `16` têm a aplicação e um Postgres.
 
 As variáveis ficam direto no `environment` (a `07` usa também o `agente.env`, que é o assunto dela).
 A `ANTHROPIC_API_KEY` depende da pasta:
@@ -67,10 +64,10 @@ A `ANTHROPIC_API_KEY` depende da pasta:
 | Pastas | De onde vem a chave |
 |---|---|
 | `01`, `02`, `03`, `05`, `06` | valor **fictício** no `compose.yaml`. Para conversar, troque só na sua cópia local e nunca faça commit dela |
-| `08`, `09`, `13`, `16`, `17` | do shell (`export ANTHROPIC_API_KEY=...`), com um valor **fictício** como padrão |
+| `08`, `09`, `13` | do shell (`export ANTHROPIC_API_KEY=...`), com um valor **fictício** como padrão |
 | `07` | do shell, sem padrão: sem ela, a página fica em branco |
 | `11` | do shell, e precisa ser real |
-| `04`, `10`, `12`, `14`, `15` | não usam chave |
+| `04`, `10`, `12`, `14`, `15`, `16` | não usam chave na aplicação |
 
 Com a chave fictícia a interface sobe, mas o agente só responde com uma chave real.
 
